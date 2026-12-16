@@ -10,19 +10,23 @@ Trang quản lý biên bản xuất kho, giao diện EN / VI / HT, mở từ tra
 2. Nhân viên xuất đối chiếu biên bản của mình và xác nhận.
 3. Kế toán kiểm tra lại, duyệt hoặc trả lại kèm lý do.
 
-## Phân quyền (tab `BaoCao_MaXem`, cột D)
+## Đăng nhập và tài khoản
+Mỗi người đăng nhập bằng tên và mật khẩu riêng. Admin tạo, sửa, khóa, xóa tài khoản trong tab **Tài khoản** của app. Mỗi người tự đổi được mật khẩu của mình. Vào từ AssetHome thì đăng nhập tự động nếu tài khoản đã được liên kết ở trang chủ.
+
 | Vai trò | Được làm |
 |---|---|
-| Admin | Toàn quyền, gồm xóa và khôi phục |
+| Admin | Toàn quyền, gồm tạo tài khoản, xóa và khôi phục biên bản |
 | Kế toán | Xem, import tổng xuất, xác nhận lần 2 |
-| Nhân viên | Xem, xác nhận lần 1 biên bản do chính mình xuất. Cột A phải là tên người xuất trên biên bản |
-| Xem (hoặc để trống) | Chỉ xem |
+| Nhân viên | Xem, xác nhận lần 1 biên bản do chính mình xuất |
+| Người xem | Chỉ xem |
 
-Máy chủ kiểm tra quyền ở từng thao tác. Ghi `Khóa` ở cột Trạng thái để thu lại mã.
+Máy chủ kiểm tra quyền ở từng thao tác. Sai mật khẩu nhiều lần thì bị chặn tạm 10 phút. Đặt lại mật khẩu hoặc khóa tài khoản thì các máy đang mở bị đăng xuất.
 
 ## Dữ liệu ghi thêm vào Sheet
 - `BaoCao_XacNhan`: trạng thái, số phiếu hệ thống, người và giờ của từng lần xác nhận.
 - `BaoCao_TongXuat`: phiếu xuất từ kho công ty lấy từ file tổng xuất (không lưu số ID, số điện thoại).
+- `BaoCao_TaiKhoan`: tài khoản; mật khẩu chỉ lưu dạng băm.
+- `BaoCao_Phien`: phiên đăng nhập (60 ngày), mã phiên chỉ lưu dạng băm.
 - `BienBan_DaXoa`: biên bản đã xóa, kèm người xóa, giờ và lý do.
 
-Repo công khai nên không chứa dữ liệu và không chứa mã xem.
+Repo công khai nên không chứa dữ liệu và không chứa mật khẩu.

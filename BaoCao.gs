@@ -1,43 +1,46 @@
 // ===== BÁO CÁO BIÊN BẢN – API cho trang quản lý (GitHub: handover) =====
 // Đoạn này nằm cuối Code.gs của dự án Apps Script "inbiên bản". Không đụng phần in biên bản ở trên.
-// Quyền lấy từ tab BaoCao_MaXem, cột D "Vai trò":
-//   Admin     : toàn quyền, gồm xóa và khôi phục
+// Đăng nhập bằng tài khoản + mật khẩu. Admin tạo tài khoản ngay trong app (tab Tài khoản), lưu ở tab BaoCao_TaiKhoan;
+// mật khẩu chỉ lưu dạng băm có muối, không ai đọc lại được.
+//   Admin     : toàn quyền, gồm tạo tài khoản, xóa và khôi phục
 //   Kế toán   : xem, import tổng xuất, xác nhận lần 2
-//   Nhân viên : xem, xác nhận lần 1 biên bản do CHÍNH MÌNH xuất (cột A phải là tên người xuất trên biên bản)
-//   Xem       : chỉ xem (để trống cũng là Xem)
+//   Nhân viên : xem, xác nhận lần 1 biên bản do CHÍNH MÌNH xuất (cột "Người xuất" trùng tên trên biên bản)
+//   Xem       : chỉ xem
 // Không trả về số ID và số điện thoại của bất kỳ ai.
-const BC_TAB = 'BaoCao_MaXem', BC_XN = 'BaoCao_XacNhan', BC_XOA = 'BienBan_DaXoa', BC_TX = 'BaoCao_TongXuat', BC_COT = 27;
+const BC_TAB = 'BaoCao_MaXem', BC_XN = 'BaoCao_XacNhan', BC_XOA = 'BienBan_DaXoa', BC_TX = 'BaoCao_TongXuat', BC_TK = 'BaoCao_TaiKhoan', BC_PH = 'BaoCao_Phien', BC_COT = 27;
 const BC_XN_COT = ['Số BB', 'Lưu lúc (BB)', 'Trạng thái', 'Số phiếu hệ thống', 'Ghi chú NV', 'NV xác nhận', 'Lúc NV', 'Ghi chú KT', 'Kế toán xác nhận', 'Lúc KT'];
 const BC_TX_COT = ['Phiếu', 'Ngày', 'Kho xuất', 'Chi nhánh', 'Nơi nhận', 'Số DC', 'Biển số', 'Tài xế', 'Mã hàng', 'Tên hàng', 'Đơn vị', 'Số lượng', 'File', 'Nhập lúc', 'Người nhập'];
+const BC_TK_COT = ['Tên đăng nhập', 'Tên hiển thị', 'Vai trò', 'Người xuất', 'Trạng thái', 'Muối', 'Mật khẩu (đã băm)', 'Tạo lúc', 'Đăng nhập cuối'];
+const BC_VT = ['admin', 'ketoan', 'nhanvien', 'xem'], BC_PHIEN_NGAY = 60;
 const BC_QUYEN = {
+  dangXuat: BC_VT, doiMK: BC_VT, dsTaiKhoan: ['admin'], luuTaiKhoan: ['admin'], xoaTaiKhoan: ['admin'],
   doc: ['xem', 'nhanvien', 'ketoan', 'admin'], tongXuat: ['xem', 'nhanvien', 'ketoan', 'admin'],
   nvXacNhan: ['nhanvien', 'admin'], ktXacNhan: ['ketoan', 'admin'], nhapTX: ['ketoan', 'admin'],
   thungRac: ['admin'], xoa: ['admin'], khoiPhuc: ['admin']
 };
 
-// Chạy 1 lần (chạy lại không mất mã cũ): tạo tab mã xem, cột Vai trò và mã cho Kế toán
-function taoTabMaXem() {
-  const ss = SpreadsheetApp.getActive();
-  let s = ss.getSheetByName(BC_TAB);
-  if (!s) {
-    s = ss.insertSheet(BC_TAB, ss.getNumSheets());
-    bc_ghi_(s, 1, [['Tên người xem', 'Mã xem (ít nhất 8 ký tự)', 'Trạng thái (Mở / Khóa)', ''], ['Quản lý', bc_maMoi_(), 'Mở', '']]);
-  }
-  if (!s.getRange(1, 4).getDisplayValue()) {
-    s.getRange(2, 4).setValue('Admin');
-    bc_ghi_(s, s.getLastRow() + 1, [['Kế toán', bc_maMoi_(), 'Mở', 'Kế toán']]);
-  }
-  s.getRange(1, 4).setValue('Vai trò (Admin / Kế toán / Nhân viên / Xem)');
-  // mỗi người từng xuất biên bản có một mã Nhân viên
-  const co = new Set(s.getDataRange().getDisplayValues().map(r => bc_khoa_(r[0]))), them = [];
-  bc_lay_().forEach(b => { const k = bc_khoa_(b.giao); if (k && !co.has(k)) { co.add(k); them.push([b.giao.trim(), bc_maMoi_(), 'Mở', 'Nhân viên']); } });
-  if (them.length) bc_ghi_(s, s.getLastRow() + 1, them);
-  s.getRange(1, 1, 1, 4).setFontWeight('bold').setBackground('#fde3d3');
-  s.setFrozenRows(1); s.autoResizeColumns(1, 4);
-}
-function bc_maMoi_() {
-  const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  return Utilities.getUuid().replace(/-/g, '').match(/../g).slice(0, 10).map(h => abc[parseInt(h, 16) % abc.length]).join('');
+// Chạy 1 lần: chuyển các mã xem cũ (tab BaoCao_MaXem) thành tài khoản, mật khẩu ban đầu = mã cũ.
+// Tên đăng nhập được ghi vào cột E của tab BaoCao_MaXem để admin phát cho từng người.
+function chuyenTaiKhoan() {
+  const ss = SpreadsheetApp.getActive(), cu = ss.getSheetByName(BC_TAB);
+  if (ss.getSheetByName(BC_TK) || !cu) { console.log('Da co tai khoan, khong lam gi'); return; }
+  const v = bc_doc_(BC_TAB), co = new Set(), nguoiXuat = new Map(), dong = [], ten = [['Tên đăng nhập']], bay = new Date().toISOString();
+  bc_lay_().forEach(b => { if (b.giao) nguoiXuat.set(bc_khoa_(b.giao), b.giao.trim()); });
+  v.slice(1).forEach(r => {
+    const t = r[0].trim(), ma = r[1].trim();
+    if (!t || ma.length < 8) { ten.push(['']); return; }
+    const w = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').split(/[^a-z0-9]+/).filter(String);
+    let vt = bc_khoaVT_(r[3]), tk = { quanly: 'quanly', ketoan: 'ketoan' }[w.join('')] || (w.length > 1 ? w[0] + '.' + w[w.length - 1] : w[0]), n = 2;
+    if (BC_VT.indexOf(vt) < 0) vt = tk === 'admin' ? 'admin' : 'xem';
+    const goc = tk; while (co.has(tk)) tk = goc + n++;
+    co.add(tk); ten.push([tk]);
+    const muoi = Utilities.getUuid();
+    dong.push([tk, t, vt, vt === 'nhanvien' ? nguoiXuat.get(bc_khoa_(t)) || t : '', /kh[oó]a/i.test(r[2]) ? 'Khóa' : 'Mở', muoi, bc_bam_(muoi, ma), bay, '']);
+  });
+  const s = bc_tab_(BC_TK, BC_TK_COT);
+  bc_ghi_(s, 2, dong);
+  const g = cu.getRange(1, 5, ten.length, 1); g.setNumberFormat('@'); g.setValues(ten);
+  console.log('Da chuyen ' + dong.length + ' tai khoan: ' + dong.map(r => r[0] + ' (' + r[2] + ')').join(', '));
 }
 function bc_ghi_(s, dong, v) {
   const r = dong + v.length - 1 - s.getMaxRows(), c = v[0].length - s.getMaxColumns();   // thiếu dòng/cột thì nới bảng trước
@@ -56,9 +59,12 @@ function bc_doc_(ten) { const s = SpreadsheetApp.getActive().getSheetByName(ten)
 function doPost(e) {
   let out;
   try {
-    const d = JSON.parse(e.postData.contents), ai = bc_kiemTraMa_(String(d.ma || '').trim());
-    if (!ai) { Utilities.sleep(1500); out = { ok: false, loi: 'MA_SAI' }; }
-    else out = bc_lam_(ai, d);
+    const d = JSON.parse(e.postData.contents);
+    if (d.viec === 'dangNhap') out = bc_dangNhap_(d);
+    else {
+      const ai = bc_phien_(String(d.the || ''));
+      out = ai ? bc_lam_(ai, d) : { ok: false, loi: 'HET_PHIEN' };
+    }
   } catch (err) { out = { ok: false, loi: 'LOI_HE_THONG' }; console.error(err); }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -67,15 +73,20 @@ function bc_lam_(ai, d) {
   const viec = String(d.viec || 'doc');
   if (!Object.prototype.hasOwnProperty.call(BC_QUYEN, viec)) return { ok: false, loi: 'VIEC_SAI' };
   if (BC_QUYEN[viec].indexOf(ai.vaiTro) < 0) return { ok: false, loi: 'KHONG_QUYEN' };
-  const nguoi = ai.ten + (d.ai && bc_chu_(d.ai, 60) !== ai.ten ? ' (' + bc_chu_(d.ai, 60) + ')' : '');
+  const nguoi = ai.ten + ' (' + ai.tk + ')';
   if (viec === 'doc') return {
-    ok: true, ten: ai.ten, vaiTro: ai.vaiTro, luc: new Date().toISOString(), bienBan: bc_lay_(),
+    ok: true, ten: ai.ten, tk: ai.tk, vaiTro: ai.vaiTro, nguoiXuat: ai.nguoiXuat, luc: new Date().toISOString(), bienBan: bc_lay_(),
     xacNhan: bc_doc_(BC_XN).slice(1).map(r => r.slice(0, 10))
   };
   if (viec === 'tongXuat') return bc_docTX_();
   if (viec === 'thungRac') return { ok: true, daXoa: bc_rac_() };
+  if (viec === 'dsTaiKhoan') return { ok: true, ds: bc_dsTK_() };
   const lock = LockService.getScriptLock(); lock.waitLock(20000);   // dùng chung khóa với app in biên bản
   try {
+    if (viec === 'dangXuat') { bc_boPhien_(r => r[0] === bc_bam1_(String(d.the))); return { ok: true }; }
+    if (viec === 'doiMK') return bc_doiMK_(ai, d);
+    if (viec === 'luuTaiKhoan') return bc_luuTK_(ai, d);
+    if (viec === 'xoaTaiKhoan') return bc_xoaTK_(ai, d);
     if (viec === 'nhapTX') return bc_nhapTX_(d, nguoi);
     if (viec === 'nvXacNhan' || viec === 'ktXacNhan') return bc_xacNhan_(viec, d, ai, nguoi);
     const ds = (d.ds || []).slice(0, 400).map(x => bc_chu_(x.so, 10) + '|' + bc_chu_(x.luc, 40));
@@ -92,7 +103,7 @@ function bc_xacNhan_(viec, d, ai, nguoi) {
   if (!so || (nv ? ['nv', 'chua'] : ['da', 'sai']).indexOf(tt) < 0) return { ok: false, loi: 'THIEU' };
   const b = bc_lay_().find(x => x.so === so && x.luc === luc);
   if (!b) return { ok: false, loi: 'KHONG_THAY' };
-  if (nv && ai.vaiTro === 'nhanvien' && bc_khoa_(b.giao) !== bc_khoa_(ai.ten)) return { ok: false, loi: 'KHONG_PHAI_BB_MINH' };
+  if (nv && ai.vaiTro === 'nhanvien' && (!ai.nguoiXuat || bc_khoa_(b.giao) !== bc_khoa_(ai.nguoiXuat))) return { ok: false, loi: 'KHONG_PHAI_BB_MINH' };
   const v = bc_doc_(BC_XN), i = v.findIndex((r, j) => j > 0 && r[0] === so), cu = i > 0 && v[i][1] === luc ? v[i] : null, bay = new Date().toISOString();
   const phieu = bc_chu_(d.phieu, 300), gc = bc_chu_(d.gc, 300);
   let r;
@@ -176,18 +187,80 @@ function bc_rac_() {
 
 // Chạy thử trong trình soạn thảo: chỉ đếm, không hiện dữ liệu
 function thuBaoCao() {
-  const b = bc_lay_(), m = bc_doc_(BC_TAB).slice(1).map(r => r[0] + ': ' + r[3]);
+  const b = bc_lay_(), m = bc_doc_(BC_TK).slice(1).map(r => r[0] + ': ' + r[2]);
   console.log('So bien ban: ' + b.length + ', dong hang: ' + b.reduce((s, x) => s + x.hang.length, 0) + ' | quyen: ' + m.join(', '));
 }
 
 function bc_lay_() { return bc_gom_(bc_doc_('BienBan'), bc_doc_('BenNhan').concat(bc_doc_('BenGiao'))); }
 
-function bc_kiemTraMa_(ma) {
-  if (ma.length < 8) return null;
-  const r = bc_doc_(BC_TAB).slice(1).find(r => r[1].trim() === ma && !/kh[oó]a/i.test(r[2]));
-  if (!r) return null;
-  const v = bc_khoaVT_(r[3]);
-  return { ten: r[0].trim() || 'Người xem', vaiTro: v === 'admin' ? 'admin' : v === 'ketoan' ? 'ketoan' : v === 'nhanvien' ? 'nhanvien' : 'xem' };
+/* ---------- Tài khoản và phiên đăng nhập ---------- */
+function bc_bam1_(x) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, x, Utilities.Charset.UTF_8).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
+function bc_bam_(muoi, mk) { let h = muoi + '|' + mk; for (let i = 0; i < 300; i++) h = bc_bam1_(muoi + h); return h; }
+function bc_dsTK_() {
+  return bc_doc_(BC_TK).slice(1).filter(r => r[0]).map(r => ({ tk: r[0], ten: r[1], vaiTro: BC_VT.indexOf(r[2]) < 0 ? 'xem' : r[2], nguoiXuat: r[3], mo: !/kh[oó]a/i.test(r[4]), tao: r[7], cuoi: r[8] }));
+}
+function bc_dangNhap_(d) {
+  let tk = bc_chu_(d.tk, 40).toLowerCase(); const mk = String(d.mk || '').trim().slice(0, 100);
+  // liên kết AssetHome kiểu cũ: user "baocao" + mã xem
+  if (tk === 'baocao') { const r = bc_doc_(BC_TAB).slice(1).find(r => r[1].trim() === mk); if (r && r[4]) tk = r[4]; }
+  const c = CacheService.getScriptCache(), k = 'bc_sai_' + bc_bam1_(tk).slice(0, 40), sai = Number(c.get(k)) || 0;
+  if (sai >= 8) return { ok: false, loi: 'THU_NHIEU' };
+  const v = bc_doc_(BC_TK), i = v.findIndex((r, j) => j > 0 && r[0] === tk), dung = i > 0 && mk && bc_bam_(v[i][5], mk) === v[i][6];
+  if (!dung) { c.put(k, String(sai + 1), 600); Utilities.sleep(800); return { ok: false, loi: 'SAI_MK' }; }
+  if (/kh[oó]a/i.test(v[i][4])) return { ok: false, loi: 'BI_KHOA' };
+  c.remove(k);
+  const the = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''), bay = new Date(), lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    bc_boPhien_(r => !(r[3] > bay.toISOString()));
+    const s = bc_tab_(BC_PH, ['Thẻ (đã băm)', 'Tên đăng nhập', 'Tạo lúc', 'Hết hạn']);
+    bc_ghi_(s, s.getLastRow() + 1, [[bc_bam1_(the), tk, bay.toISOString(), new Date(bay.getTime() + BC_PHIEN_NGAY * 864e5).toISOString()]]);
+    SpreadsheetApp.getActive().getSheetByName(BC_TK).getRange(i + 1, 9).setValue(bay.toISOString());
+  } finally { lock.releaseLock(); }
+  return { ok: true, the: the };
+}
+function bc_phien_(the) {
+  if (the.length < 40) return null;
+  const h = bc_bam1_(the), p = bc_doc_(BC_PH).slice(1).find(r => r[0] === h);
+  if (!p || !(p[3] > new Date().toISOString())) return null;
+  const u = bc_dsTK_().find(x => x.tk === p[1]);
+  return u && u.mo ? u : null;
+}
+function bc_boPhien_(dk) {
+  const s = SpreadsheetApp.getActive().getSheetByName(BC_PH); if (!s) return;
+  const dong = []; bc_doc_(BC_PH).forEach((r, i) => { if (i && dk(r)) dong.push(i + 1); });
+  bc_xoaDong_(s, dong);
+}
+function bc_doiMK_(ai, d) {
+  const v = bc_doc_(BC_TK), i = v.findIndex((r, j) => j > 0 && r[0] === ai.tk), moi = String(d.moi || '').trim();
+  if (bc_bam_(v[i][5], String(d.cu || '').trim()) !== v[i][6]) { Utilities.sleep(800); return { ok: false, loi: 'SAI_MK_CU' }; }
+  if (moi.length < 8 || moi.length > 100) return { ok: false, loi: 'MK_NGAN' };
+  const muoi = Utilities.getUuid(), the = bc_bam1_(String(d.the));
+  bc_ghi_(SpreadsheetApp.getActive().getSheetByName(BC_TK), i + 1, [v[i].slice(0, 5).concat([muoi, bc_bam_(muoi, moi)], v[i].slice(7, 9))]);
+  bc_boPhien_(r => r[1] === ai.tk && r[0] !== the);   // máy khác phải đăng nhập lại
+  return { ok: true };
+}
+function bc_luuTK_(ai, d) {
+  const x = d.u || {}, tk = bc_chu_(x.tk, 40).toLowerCase(), ten = bc_chu_(x.ten, 60), vt = String(x.vaiTro), mk = String(x.mk || '').trim(), nx = vt === 'nhanvien' ? bc_chu_(x.nguoiXuat, 60) : '';
+  if (!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(tk) || tk === 'baocao') return { ok: false, loi: 'TEN_SAI' };
+  if (!ten || BC_VT.indexOf(vt) < 0) return { ok: false, loi: 'THIEU' };
+  if (vt === 'nhanvien' && !nx) return { ok: false, loi: 'THIEU_NGUOI_XUAT' };
+  const s = bc_tab_(BC_TK, BC_TK_COT), v = bc_doc_(BC_TK), i = v.findIndex((r, j) => j > 0 && r[0] === tk), mo = x.mo !== false;
+  if (x.moi && i > 0) return { ok: false, loi: 'DA_CO' };
+  if (!x.moi && i < 0) return { ok: false, loi: 'KHONG_THAY' };
+  if ((i < 0 || mk) && (mk.length < 8 || mk.length > 100)) return { ok: false, loi: 'MK_NGAN' };
+  if (tk === ai.tk && (vt !== 'admin' || !mo)) return { ok: false, loi: 'TU_KHOA' };   // không tự hạ quyền hoặc tự khóa mình
+  const muoi = mk ? Utilities.getUuid() : v[i][5], bam = mk ? bc_bam_(muoi, mk) : v[i][6];
+  bc_ghi_(s, i > 0 ? i + 1 : s.getLastRow() + 1, [[tk, ten, vt, nx, mo ? 'Mở' : 'Khóa', muoi, bam, i > 0 ? v[i][7] : new Date().toISOString(), i > 0 ? v[i][8] : '']]);
+  if (i > 0 && (mk || !mo)) { const the = bc_bam1_(String(d.the)); bc_boPhien_(r => r[1] === tk && r[0] !== the); }
+  return { ok: true, ds: bc_dsTK_() };
+}
+function bc_xoaTK_(ai, d) {
+  const tk = bc_chu_(d.tk, 40); if (tk === ai.tk) return { ok: false, loi: 'TU_KHOA' };
+  const i = bc_doc_(BC_TK).findIndex((r, j) => j > 0 && r[0] === tk); if (i < 0) return { ok: false, loi: 'KHONG_THAY' };
+  SpreadsheetApp.getActive().getSheetByName(BC_TK).deleteRows(i + 1, 1);
+  bc_boPhien_(r => r[1] === tk);
+  return { ok: true, ds: bc_dsTK_() };
 }
 
 function bc_khoaVT_(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, ''); }
