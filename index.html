@@ -1,96 +1,86 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Báo cáo biên bản bàn giao – Natcom</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c2410c'/><path d='M9 7h14v18H9z' fill='white'/><path d='M12 12h8M12 16h8M12 20h5' stroke='%23c2410c' stroke-width='2'/></svg>">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#d9711f">
+<title>NATCOM Handover Report</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d9711f'/><path d='M9 7h14v18H9z' fill='white'/><path d='M12 12h8M12 16h8M12 20h5' stroke='%23d9711f' stroke-width='2'/></svg>">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{color-scheme:light;--ink:#191919;--ink2:#5f5f5f;--line:#e7e2dd;--page:#faf8f6;--card:#fff;--or:#f47230;--ord:#c2410c;--ors:#fdeee5;--warn:#8a4b00}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--ord);outline-offset:2px}
-header{background:var(--ord);color:#fff;padding:14px 20px}
-.hin{max-width:1320px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-header h1{font-size:20px;margin:0;line-height:1.2}header p{margin:2px 0 0;font-size:13px}
-.hin>div:first-child{flex:1 1 280px}
-.hb{background:#fff;color:var(--ord);border:0;border-radius:8px;padding:8px 13px;font-weight:600;min-height:40px}
-.hb.o{background:transparent;color:#fff;border:1px solid #ffffffa0}
-main{max-width:1320px;margin:auto;padding:16px 20px 60px}
-.flt{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end;margin-bottom:14px}
-.flt label{display:flex;flex-direction:column;font-size:12.5px;color:var(--ink2);gap:3px}
-.flt select,.flt input[type=date],.sr{border:1px solid #cfc7c0;background:#fff;border-radius:8px;padding:7px 9px;min-height:40px;max-width:230px;color:var(--ink);font-size:15px}
-.seg{display:inline-flex;border:1px solid #cfc7c0;border-radius:8px;overflow:hidden;background:#fff}
-.seg button{border:0;background:none;padding:8px 12px;min-height:38px;border-right:1px solid var(--line)}
-.seg button:last-child{border:0}.seg button[aria-pressed=true]{background:var(--ord);color:#fff}
-.flt label.ck{flex-direction:row;align-items:center;font-size:14px;color:var(--ink);min-height:40px;gap:7px}
-.ck input{width:18px;height:18px;accent-color:var(--ord)}
-nav{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:16px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 13px;white-space:nowrap;color:var(--ink2);font-weight:600}
-nav button[aria-selected=true]{color:var(--ord);border-color:var(--ord)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;min-width:0}
-.card h2{font-size:16.5px;margin:0 0 3px}.sub{color:var(--ink2);font-size:13.5px;margin:0 0 12px}
-.ch{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;padding:0}
-.kp>div{padding:14px 16px;border-right:1px solid var(--line)}.kp>div:last-child{border:0}
-.kp b{display:block;font-size:28px;line-height:1.15}.kp span{font-size:13.5px;color:var(--ink2)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}main{padding:12px 12px 50px}header{padding:12px}.kp{grid-template-columns:1fr 1fr}.kp>div{border-bottom:1px solid var(--line)}}
-.hbar{display:grid;grid-template-columns:minmax(96px,36%) 1fr;gap:4px 10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:5px 4px;border-radius:6px}
-.hbar:hover{background:var(--ors)}
-.hbar .t{display:flex;align-items:center;gap:8px}.hbar i{display:block;height:16px;background:var(--or);border-radius:0 4px 4px 0;min-width:2px}
-.hbar .v{font-size:13.5px;white-space:nowrap}
-.tw{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{position:sticky;top:0;background:#f7f1ec;z-index:1;font-size:13px;white-space:nowrap}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tbody tr[data-d]{cursor:pointer}tbody tr[data-d]:hover{background:var(--ors)}
-tr.sum td{font-weight:700;background:#fbf7f4}
-.w{min-width:260px;overflow-wrap:anywhere}.nw{white-space:nowrap}
-td button.l{border:0;background:none;padding:0;color:var(--ord);text-decoration:underline;font-weight:600;text-align:left}
-.tag{display:inline-block;background:#fff1cf;color:var(--warn);border-radius:5px;padding:1px 6px;font-size:12.5px;white-space:nowrap}
-.emp{padding:28px;text-align:center;color:var(--ink2)}
-.note{background:#fff7e3;border:1px solid #f0d79a;border-radius:10px;padding:10px 14px;margin-bottom:16px}
-.note button{border:0;background:none;color:var(--ord);font-weight:600;text-decoration:underline;padding:0}
-svg text{font:12px system-ui,"Segoe UI",sans-serif;fill:#5f5f5f}svg .val{fill:#191919}
-#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;border-radius:7px;padding:7px 10px;font-size:13px;display:none;z-index:20;max-width:260px}
-dialog{border:0;border-radius:14px;padding:0;width:min(900px,calc(100vw - 24px));max-height:90vh}
-dialog::backdrop{background:#0007}.dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:start}
-.dh h2{margin:0;font-size:18px}.db{padding:16px 18px}.x{border:1px solid #cfc7c0;background:#fff;border-radius:8px;min-height:38px;padding:6px 12px}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 16px;margin:0 0 14px}dt{color:var(--ink2)}dd{margin:0;overflow-wrap:anywhere}
-#login{max-width:400px;margin:10vh auto;padding:26px}#login h1{font-size:21px;margin:0 0 6px}
-#login input{width:100%;border:1px solid #cfc7c0;border-radius:8px;padding:11px;font-size:17px;margin:5px 0 12px}
-#login button{width:100%;background:var(--ord);color:#fff;border:0;border-radius:8px;padding:12px;font-weight:700}
-.err{color:#b42318;min-height:22px;margin:8px 0 0}
-[hidden]{display:none!important}
-details summary{cursor:pointer;font-weight:600;padding:6px 0}
-@media print{header .hb,.flt,nav,.note button{display:none}.tw{max-height:none;overflow:visible}body{background:#fff}.card{break-inside:avoid}th{position:static}}
+:root{color-scheme:light;--or:#E28844;--or2:#b9560f;--ink:#7a3d0c;--bg:#f7f4f1;--tx:#1f1a17;--mu:#75675b;--bd:#eadfd5;--soft:#fff4ea;--bad:#c4271c}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--or2);outline-offset:2px}[hidden]{display:none!important}
+.top{background:linear-gradient(120deg,#E28844,#cf6420);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .in{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.lg{background:#fff;border-radius:9px;padding:7px 10px;display:flex}.lg svg{width:80px;height:auto;display:block}
+.tt{flex:1;min-width:0}.tt b{font-size:17px;display:block;line-height:1.2}.tt small{font-size:12px}
+.lang{display:flex;background:rgba(255,255,255,.18);border-radius:8px;padding:2px}.lang button{border:0;background:none;color:#fff;padding:5px 8px;border-radius:6px;font-size:12px;font-weight:600}.lang button.on{background:#fff;color:var(--or2)}
+.adm{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:12px 16px 70px}
+nav{display:flex;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav button{flex:1 0 auto;border:0;border-radius:10px;padding:10px 13px;background:none;font-weight:600;white-space:nowrap;font-size:14px}
+nav button[aria-selected=true]{background:var(--or2);color:#fff;box-shadow:0 4px 12px rgba(226,136,68,.35)}
+.sbox{margin-top:10px;position:relative}.sbox input{width:100%;font-size:17px;padding:13px 46px;border:2px solid var(--bd);border-radius:14px;background:#fff;outline:none;-webkit-appearance:none}
+.sbox input::-webkit-search-cancel-button{display:none}.sbox input:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(226,136,68,.15)}
+.sbox svg{position:absolute;left:15px;top:50%;transform:translateY(-50%)}.sbox button{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:#eee;border-radius:50%;width:30px;height:30px;color:var(--mu)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}
+.flt select,.flt input[type=date]{padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:#fff;max-width:200px;min-height:40px}
+.flt .d{display:flex;align-items:center;gap:6px;color:var(--mu);font-size:13px}.flt .d input{color:var(--tx);font-size:14px}
+.ck{display:flex;align-items:center;gap:7px;font-size:14px;min-height:40px}.ck input{width:18px;height:18px;accent-color:var(--or2)}
+.btn{border:1px solid var(--or);background:#fff;color:var(--or2);border-radius:10px;padding:8px 12px;font-weight:600;white-space:nowrap;min-height:40px}.btn:hover{background:var(--soft)}.btn:disabled{opacity:.5}
+.pri{background:var(--or2);color:#fff;border-color:var(--or2)}.pri:hover{background:#9c460a}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}.seg button{border:0;border-radius:8px;background:none;padding:6px 11px;font-size:14px;min-height:32px}.seg button[aria-pressed=true]{background:var(--soft);color:var(--or2);font-weight:700;box-shadow:inset 0 0 0 1px var(--or)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;min-width:0}.card h2{font-size:16.5px;margin:0 0 2px}.sub{color:var(--mu);font-size:13.5px;margin:0 0 12px}
+.ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:start}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);padding:0}.kp>div{padding:13px 16px;border-right:1px solid var(--bd)}.kp>div:last-child{border:0}.kp b{display:block;font-size:27px;line-height:1.15;color:var(--or2)}.kp span{font-size:13.5px;color:var(--mu)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hbar{display:grid;grid-template-columns:minmax(96px,36%) 1fr;gap:4px 10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:5px 4px;border-radius:6px}.hbar:hover{background:var(--soft)}
+.hbar .t{display:flex;align-items:center;gap:8px}.hbar i{display:block;height:16px;background:var(--or);border-radius:0 4px 4px 0;min-width:2px}.hbar .v{font-size:13.5px;white-space:nowrap}
+.tw{overflow:auto;max-height:70vh;border:1px solid var(--bd);border-radius:10px;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid #f1e7de;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--soft);color:var(--ink);z-index:1;font-size:13px;white-space:nowrap}.n{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr[data-d]{cursor:pointer}tbody tr[data-d]:hover{background:var(--soft)}tr.sum td{font-weight:700;background:#fbf7f4}
+.w{min-width:240px;overflow-wrap:anywhere}.nw{white-space:nowrap}.q{font-weight:700;color:var(--or2);font-size:16px}
+td button.l,.note button{border:0;background:none;padding:0;color:var(--or2);text-decoration:underline;font-weight:600;text-align:left}
+.cd{font:12.5px ui-monospace,Consolas,monospace;color:var(--mu);background:#f3eee9;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.tag{display:inline-block;background:#fff1cf;color:#7a4300;border-radius:6px;padding:1px 7px;font-size:12.5px;white-space:nowrap}
+.bt{display:inline-block;background:var(--soft);color:var(--ink);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.note{background:#fff7e3;border:1px solid #f0d79a;border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.empty{background:#fff;border:1px dashed var(--bd);border-radius:12px;padding:28px;text-align:center;color:var(--mu)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-bottom:14px;max-height:292px;overflow:auto;padding:2px}
+.oc{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;text-align:left;display:block;min-width:0}.oc:hover,.oc[aria-pressed=true]{border-color:var(--or2);background:var(--soft)}
+.oc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;overflow-wrap:anywhere;margin:3px 0}.oc .v{font-size:18px;font-weight:700;color:var(--or2)}.oc .s{font-size:12.5px;color:var(--mu)}
+.dst{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+svg text{font:12px system-ui,"Segoe UI",sans-serif;fill:#75675b}svg .val{fill:#1f1a17}
+#tip{position:fixed;pointer-events:none;background:#2b211a;color:#fff;border-radius:8px;padding:7px 10px;font-size:13px;display:none;z-index:20;max-width:260px}
+dialog{border:0;border-radius:16px;padding:0;width:min(900px,calc(100vw - 24px));max-height:90vh;color:var(--tx)}dialog::backdrop{background:rgba(30,20,10,.5)}.dh{padding:16px 18px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;gap:12px}.dh h2{margin:0;font-size:18px}.db{padding:16px 18px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 16px;margin:0 0 14px}dt{color:var(--mu)}dd{margin:0;overflow-wrap:anywhere}
+#login{max-width:420px;margin:7vh auto;padding:0 14px}#login .card{padding:22px}#login h1{font-size:20px;margin:0 0 4px}#login input{width:100%;border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:17px;margin:5px 0 12px}#login .btn{width:100%;display:block;text-align:center;text-decoration:none;padding:11px}
+#login label{font-size:13.5px;color:var(--mu)}.or{text-align:center;color:var(--mu);font-size:13px;margin:12px 0}.err{color:var(--bad);min-height:21px;margin:10px 0 0}
+.st{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:600;white-space:nowrap;background:#efeae5;color:#5c5047}.sda{background:#dff3e4;color:#14602c}.schua{background:#fff1cf;color:#7a4300}.ssai{background:#fde2df;color:#a11d13}
+.bad{border-color:var(--bad);color:var(--bad)}.bad:hover{background:#fdeceb}.act{border-top:1px solid var(--bd);margin-top:16px;padding-top:12px}.act h3{font-size:15px;margin:0 0 6px}.act .seg label{display:flex;align-items:center;gap:6px;padding:6px 10px;cursor:pointer;font-size:14px}.act input[type=radio]{accent-color:var(--or2);width:17px;height:17px}
+.fr{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:10px}.fr label{flex:1 1 200px;font-size:13px;color:var(--mu)}.fr input{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;color:var(--tx);font-size:15px;display:block}.cdl{max-height:130px;overflow:auto;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;overflow-wrap:anywhere}
+details summary{cursor:pointer;font-weight:600;padding:7px 0}.foot{text-align:center;color:var(--mu);font-size:12px;margin:20px 0}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:1fr 1fr}.kp>div:nth-child(-n+2){border-bottom:1px solid var(--bd)}.kp>div:nth-child(2){border-right:0}}
+@media(max-width:640px){.top .in{padding:10px 12px;gap:8px;flex-wrap:wrap}.lg svg{width:62px}.tt{flex:1 1 55%}.tt b{font-size:15px}.tt small{font-size:11px}.wrap{padding:10px 10px 70px}.flt select{flex:1 1 44%;max-width:none}.flt .d{flex:1 1 44%}.flt .d input{width:100%;min-width:0}.flt .d span{display:none}.seg button{padding:6px 9px}.items{grid-template-columns:1fr;max-height:260px}
+ .hist .tw{max-height:none;border:0;background:none}.hist thead{display:none}.hist table,.hist tbody{display:block}.hist tr{display:grid;grid-template-columns:1fr auto;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px;gap:3px 10px}.hist td{border:0;padding:0;min-width:0;text-align:left}.hist td.it{grid-column:1/3;order:1}.hist td.dt{order:2;color:var(--mu)}.hist td.sl{order:3;grid-row:2/4;grid-column:2;align-self:center}.hist td.to{order:4}.hist td.ng{order:5;grid-column:1/3}.hist td.gi{order:6;grid-column:1/3;color:var(--mu)}.hist td.gi:before,.hist td.ng:before{content:attr(data-l)": ";color:var(--mu)}.hist td.k,.hist td.no{display:none}}
+@media print{.top button,.lang,.flt,nav,.sbox,.note button,#natsso-badge{display:none!important}.tw,.items{max-height:none;overflow:visible}body{background:#fff}.card{break-inside:avoid}th{position:static}}
 </style></head><body>
-<form id="login" class="card" hidden>
-  <h1>Báo cáo biên bản bàn giao</h1><p class="sub">Phòng Quản lý tài sản – Natcom. Nhập mã xem để mở báo cáo.</p>
-  <label for="ma">Mã xem</label><input id="ma" type="password" autocomplete="current-password" required minlength="8">
-  <button id="lgb">Mở báo cáo</button><p class="err" id="lge" role="alert"></p>
-</form>
-<div id="app" hidden>
-<header><div class="hin"><div><h1>Báo cáo biên bản bàn giao</h1><p id="upd"></p></div>
-<button class="hb" id="xl">Xuất Excel</button><button class="hb o" id="pr">In</button><button class="hb o" id="rf">Cập nhật</button><button class="hb o" id="lo">Thoát</button></div></header>
-<main>
-<div class="flt">
-  <div class="seg" id="pre" role="group" aria-label="Khoảng thời gian"></div>
-  <label>Từ ngày<input type="date" id="f1"></label><label>Đến ngày<input type="date" id="f2"></label>
-  <label>Người xuất<select id="fg"></select></label><label>Nơi nhận<select id="fn"></select></label><label>Kho<select id="fk"></select></label>
-  <label class="ck"><input type="checkbox" id="gop" checked>Gộp biên bản lưu trùng</label>
-</div>
-<nav role="tablist" id="nav"></nav><section id="v"></section>
-</main></div>
+<div class="top"><div class="in"><div class="lg"><svg viewBox="0 0 92 20" xmlns="http://www.w3.org/2000/svg" aria-label="NATCOM"><path d="M4.7575 19H0.82125V4.3125H4.72812V5.135C6.05979 4.35167 7.28375 3.96 8.4 3.96C10.3583 3.96 11.7096 4.53771 12.4538 5.69313C13.1979 6.84854 13.57 8.63062 13.57 11.0394V19H9.63375V11.1569C9.63375 9.90354 9.48687 8.98312 9.19312 8.39562C8.89937 7.78854 8.31187 7.485 7.43062 7.485C6.62771 7.485 5.85417 7.62208 5.11 7.89625L4.7575 8.01375V19ZM28.0147 8.895V15.005C28.0539 15.475 28.1322 15.8079 28.2497 16.0038C28.3672 16.18 28.612 16.3073 28.9841 16.3856L28.8666 19.3525C27.8678 19.3525 27.0649 19.284 26.4578 19.1469C25.8703 19.0098 25.273 18.7356 24.6659 18.3244C23.2559 19.0098 21.8166 19.3525 20.3478 19.3525C17.3124 19.3525 15.7947 17.7467 15.7947 14.535C15.7947 12.9683 16.2157 11.8619 17.0578 11.2156C17.8999 10.5498 19.1924 10.1581 20.9353 10.0406L24.0784 9.80562V8.895C24.0784 8.28792 23.9414 7.87667 23.6672 7.66125C23.393 7.42625 22.9524 7.30875 22.3453 7.30875L16.8228 7.54375L16.7053 4.81188C18.8007 4.24396 20.7884 3.96 22.6684 3.96C24.568 3.96 25.9291 4.35167 26.7516 5.135C27.5937 5.91833 28.0147 7.17167 28.0147 8.895ZM21.4053 12.7725C20.3087 12.8704 19.7603 13.4579 19.7603 14.535C19.7603 15.6121 20.2401 16.1506 21.1997 16.1506C21.9439 16.1506 22.7566 16.0331 23.6378 15.7981L24.0784 15.6806V12.5375L21.4053 12.7725ZM39.6102 7.66125H35.9971V13.6831C35.9971 14.2706 36.0069 14.6917 36.0265 14.9462C36.0657 15.1813 36.1734 15.3869 36.3496 15.5631C36.5455 15.7394 36.8392 15.8275 37.2309 15.8275L39.4634 15.7688L39.6396 18.9119C38.3275 19.2056 37.3288 19.3525 36.6434 19.3525C34.8809 19.3525 33.6765 18.9608 33.0302 18.1775C32.384 17.3746 32.0609 15.9058 32.0609 13.7713V7.66125H30.3277V4.3125H32.0609V0.229375H35.9971V4.3125H39.6102V7.66125ZM47.3728 3.96C48.3912 3.96 49.6934 4.11667 51.2797 4.43L52.0728 4.60625L51.9553 7.72C50.4082 7.56333 49.2626 7.485 48.5184 7.485C47.1672 7.485 46.2664 7.77875 45.8159 8.36625C45.3851 8.93417 45.1697 10.021 45.1697 11.6269C45.1697 13.2327 45.3851 14.3392 45.8159 14.9462C46.2664 15.5338 47.177 15.8275 48.5478 15.8275L51.9553 15.5925L52.0728 18.7356C49.9774 19.1469 48.3814 19.3525 47.2847 19.3525C45.1109 19.3525 43.5443 18.7454 42.5847 17.5313C41.6447 16.2975 41.1747 14.3294 41.1747 11.6269C41.1747 8.92437 41.6643 6.97583 42.6434 5.78125C43.6226 4.56708 45.1991 3.96 47.3728 3.96ZM55.3741 5.98688C56.412 4.63563 58.1451 3.96 60.5734 3.96C63.0018 3.96 64.7349 4.63563 65.7728 5.98688C66.8107 7.31854 67.3297 9.19854 67.3297 11.6269C67.3297 16.7773 65.0776 19.3525 60.5734 19.3525C56.0693 19.3525 53.8172 16.7773 53.8172 11.6269C53.8172 9.19854 54.3361 7.31854 55.3741 5.98688ZM58.3997 14.9462C58.8109 15.6512 59.5355 16.0038 60.5734 16.0038C61.6114 16.0038 62.3261 15.6512 62.7178 14.9462C63.1291 14.2413 63.3347 13.1348 63.3347 11.6269C63.3347 10.119 63.1291 9.02229 62.7178 8.33688C62.3261 7.65146 61.6114 7.30875 60.5734 7.30875C59.5355 7.30875 58.8109 7.65146 58.3997 8.33688C58.008 9.02229 57.8122 10.119 57.8122 11.6269C57.8122 13.1348 58.008 14.2413 58.3997 14.9462ZM73.8576 19H69.9213V4.3125H73.8282V5.135C75.1795 4.35167 76.3349 3.96 77.2945 3.96C78.8807 3.96 80.1047 4.42021 80.9663 5.34062C82.768 4.42021 84.413 3.96 85.9013 3.96C87.8401 3.96 89.1815 4.52792 89.9257 5.66375C90.6895 6.78 91.0713 8.57188 91.0713 11.0394V19H87.1351V11.1569C87.1351 9.90354 86.998 8.98312 86.7238 8.39562C86.4497 7.78854 85.9013 7.485 85.0788 7.485C84.4522 7.485 83.6884 7.62208 82.7876 7.89625L82.347 8.04312C82.4253 9.51188 82.4645 10.6281 82.4645 11.3919V19H78.5282V11.4506C78.5282 10.0015 78.4009 8.98312 78.1463 8.39562C77.8918 7.78854 77.3336 7.485 76.472 7.485C75.7082 7.485 74.9543 7.62208 74.2101 7.89625L73.8576 8.01375V19Z" fill="#E28844"/></svg></div><div class="tt"><b id="ti"></b><small id="upd"></small></div>
+<div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="vi">VI</button><button data-l="ht">HT</button></div>
+<button class="adm ap" id="rf" hidden></button><button class="adm ap" id="lo" hidden></button></div></div>
+<form id="login" hidden><div class="card"><h1 id="lg1"></h1><p class="sub" id="lg2"></p>
+<a class="btn pri" id="lgp" href="/assethome/"></a><p class="or" id="lg3"></p>
+<label for="ma" id="lg4"></label><input id="ma" type="password" autocomplete="current-password" required minlength="8"><button class="btn" id="lgb"></button><p class="err" id="lge" role="alert"></p></div></form>
+<div class="wrap" id="app" hidden>
+<nav role="tablist" id="nav"></nav>
+<div class="sbox" id="sb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9711f" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clr" type="button" hidden>✕</button></div>
+<div class="flt"><div class="seg" id="pre" role="group"></div><label class="d"><span id="l1"></span><input type="date" id="f1"></label><label class="d"><span id="l2"></span><input type="date" id="f2"></label><select id="fg"></select><select id="fn"></select><select id="fk"></select><label class="ck"><input type="checkbox" id="gop" checked><span id="l3"></span></label><button class="btn" id="xl">⬇ Excel</button><button class="btn" id="pr"></button></div>
+<section id="v"></section><div class="foot">NATCOM S.A · <span id="ft"></span></div></div>
 <div id="tip"></div><dialog id="dlg"></dialog>
 <script>
 const API='https://script.google.com/macros/s/AKfycbyVG-z8p3bqqdoG3ufeAPrIKelICYa9GFT2_hkDQ-3L1ZkZr1d0izeNovrmZBYFNuBG/exec';
 /* ---------- XỬ LÝ DỮ LIỆU ---------- */
-const CN=['ART','CEN','NOR','NOT','OUE01','OUE02','OUE03','SUD'],NB='Nội bộ QLTS / Dumez',KG='(Không ghi)';
+const CN=['ART','CEN','NOR','NOT','OUE01','OUE02','OUE03','SUD'],NB='@NB',KG='@KG';
 const sp=s=>String(s||'').replace(/\s+/g,' ').trim();
 const khoaTen=s=>sp(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').split(/[^a-z0-9]+/).filter(Boolean).sort().join(' ');
 function noiNhan(bp,cv){
@@ -102,9 +92,9 @@ function noiNhan(bp,cv){
   if(!t)return KG;
   if(/^ASS(ET|ER)?$|ASS_DEPT|^DUMEZ/.test(t))return NB;
   const k=t.replace(/[-_]/g,' ').replace(/ ?DEPT\.?$/,'').replace(/ +/g,' ').trim();
-  return ({'TRANSMISSION':'Transmission (TRA)','TRA':'Transmission (TRA)','VIBA DIVISION TRA':'Transmission (TRA)','NATCOM TURGEAU':'Natcom Turgeau','MARKETING':'Marketing','LEGAL':'Legal','ELE':'Cơ điện (ELE)','M&E':'Cơ điện (ELE)','IT BILLING':'IT Billing'})[k]||k;
+  return ({'TRANSMISSION':'@TRA','TRA':'@TRA','VIBA DIVISION TRA':'@TRA','NATCOM TURGEAU':'Natcom Turgeau','MARKETING':'Marketing','LEGAL':'Legal','ELE':'@ELE','M&E':'@ELE','IT BILLING':'IT Billing'})[k]||k;
 }
-const nhomNoi=n=>CN.includes(n)?'Chi nhánh':n===NB?'Nội bộ':n===KG?KG:'Phòng ban khác';
+const nhomNoi=n=>CN.includes(n)?'cn':n===NB?'nb':n===KG?KG:'pb';
 const DV={'mét':'m','meter':'m','meters':'m','rolls':'roll','yarns':'sợi','fibre':'sợi','cái':'unit','chiếc':'pcs','bộ':'set','sợi':'sợi','cabinnet':'cabinet','box / pack':'box'};
 const donVi=u=>{const p=sp(u).split('|'),t=sp(p[p.length-1]).toLowerCase();return DV[t]||t};
 function soLuong(q,u){
@@ -114,10 +104,11 @@ function soLuong(q,u){
   return{n:+m[1].replace(',','.'),u:donVi(u)||d};
 }
 const tenHang=s=>{const a=sp(s).split('|');return sp(a[0])||sp(s)};
+const tenAnh=s=>{const a=sp(s).split('|');return sp(a[1])||sp(a[0])||sp(s)};
 function xuLy(raw){
   const ten={};const chuan=(s,w=1)=>{s=sp(s);if(!s)return KG;const k=khoaTen(s);(ten[k]=ten[k]||{})[s]=(ten[k][s]||0)+w;return k};
   const ds=raw.map(b=>{const n=noiNhan(b.bpNhan,b.cvNhan);return{...b,kho:sp(b.kho).toUpperCase().replace(/^TECH 1$/,'TECH-1')||KG,gk:chuan(b.giao,1e4),nk:chuan(b.nhan),noi:n,nhom:nhomNoi(n),t:Date.parse(b.luc)||0,
-    hang:b.hang.map(h=>{const q=soLuong(h[3],h[1]);return{ten:tenHang(h[0]),day:sp(h[0]),ma:sp(h[2]),sl:q.n,dv:q.u,slg:sp(h[3]),sr:sp(h[4]),gc:sp(h[5])}})}});
+    hang:b.hang.map(h=>{const q=soLuong(h[3],h[1]);return{ten:tenHang(h[0]),en:tenAnh(h[0]),day:sp(h[0]),ma:sp(h[2]),sl:q.n,dv:q.u,slg:sp(h[3]),sr:sp(h[4]),gc:sp(h[5])}})}});
   const hien=k=>k===KG?KG:Object.entries(ten[k]).sort((a,b)=>b[1]-a[1])[0][0];
   ds.forEach(b=>{b.g=hien(b.gk);b.n=hien(b.nk)});
   ds.sort((a,b)=>a.t-b.t||(a.so<b.so?-1:1));
@@ -133,7 +124,7 @@ function xuLy(raw){
   // Nghi sửa rồi lưu lại: cùng ngày/người giao/người nhận, trong 30 phút, quá nửa dòng hàng giống hệt
   const ch=ds.filter(b=>b.chinh);
   ch.forEach((b,i)=>{for(let j=i-1;j>=0&&b.t-ch[j].t<=18e5;j--){const a=ch[j];if(a.ngay!==b.ngay||a.gk!==b.gk||a.nk!==b.nk)continue;
-    const A=new Set(a.hang.map(h=>(h.ma||h.ten.toLowerCase())+'×'+h.slg)),s=b.hang.filter(h=>A.has((h.ma||h.ten.toLowerCase())+'×'+h.slg)).length;
+    const A=new Set(a.hang.map(h=>h.ma||h.ten.toLowerCase())),s=b.hang.filter(h=>A.has(h.ma||h.ten.toLowerCase())).length;
     if(s&&s*2>=Math.min(a.hang.length,b.hang.length)){b.nghi=a.so;break}}});
   return ds;
 }
@@ -144,136 +135,203 @@ const dauTuan=s=>cong(s,-((D8(s).getDay()+6)%7));
 function soTuan(s){const d=D8(cong(dauTuan(s),3)),y=d.getFullYear(),j=D8(y+'-01-04');return 1+Math.round((D8(dauTuan(s))-D8(dauTuan(iso(j))))/6048e5)}
 const ky=(s,k)=>k==='d'?s:k==='w'?dauTuan(s):s.slice(0,7)+'-01';
 const kyTiep=(s,k)=>{if(k==='d')return cong(s,1);if(k==='w')return cong(s,7);const d=D8(s);d.setMonth(d.getMonth()+1);return iso(d)};
-const TH=['CN','T2','T3','T4','T5','T6','T7'];
-const tenKy=(s,k)=>k==='d'?TH[D8(s).getDay()]+' '+dmy(s):k==='w'?'Tuần '+soTuan(s)+' ('+dm(s)+'–'+dm(cong(s,6))+')':'Tháng '+s.slice(5,7)+'/'+s.slice(0,4);
-const ngan=(s,k)=>k==='d'?dm(s):k==='w'?'T'+soTuan(s):s.slice(5,7)+'/'+s.slice(2,4);
 const dem=(a,f)=>{const m=new Map();a.forEach(x=>{const k=f(x);m.set(k,(m.get(k)||0)+1)});return[...m].sort((a,b)=>b[1]-a[1])};
 const thuTuNoi=(a,b)=>{const i=x=>CN.includes(x)?CN.indexOf(x):x===NB?90:x===KG?99:50;return i(a)-i(b)||a.localeCompare(b)};
 function gomHang(ds,kieu){
   const m=new Map();
   ds.forEach(b=>b.hang.forEach(h=>{
     const ai=kieu==='g'?b.g:kieu==='n'?b.noi:'';const k=ai+'¦'+(h.ma||khoaTen(h.ten))+'¦'+h.dv;
-    let o=m.get(k);if(!o)m.set(k,o={ai,ma:h.ma,ten:h.ten,dv:h.dv,sl:0,bb:new Set,g:new Set,n:new Set,thieu:0});
+    let o=m.get(k);if(!o)m.set(k,o={ai,ma:h.ma,ten:h.ten,en:h.en,dv:h.dv,sl:0,bb:new Set,g:new Set,n:new Set,thieu:0});
     if(h.sl==null)o.thieu++;else o.sl+=h.sl;o.bb.add(b.so);o.g.add(b.g);o.n.add(b.noi)}));
   return[...m.values()].sort((a,b)=>a.ai.localeCompare(b.ai)||b.bb.size-a.bb.size||b.sl-a.sl);
 }
-/* ---------- GIAO DIỆN ---------- */
+
+/* ---------- 3 NGÔN NGỮ: [English, Tiếng Việt, Kreyòl] ---------- */
+const T={
+title:['Handover Report','Báo cáo biên bản bàn giao','Rapò remèt machandiz'],dept:['Asset Management Department','Phòng Quản lý Tài sản','Depatman Jesyon Byen'],upd:['Data at','Dữ liệu lúc','Done nan'],
+refresh:['Refresh','Cập nhật','Mizajou'],loading:['Loading…','Đang tải…','Ap chaje…'],out:['Sign out','Thoát','Dekonekte'],print:['Print','In','Enprime'],
+lg2:['See who issued what, to which branch, and when.','Xem ai xuất gì, cho chi nhánh nào, ngày nào.','Gade kiyès ki remèt kisa, ki siksisal, ki dat.'],lgp:['Sign in with AssetHome','Đăng nhập qua AssetHome','Konekte ak AssetHome'],lg3:['or use a viewing code','hoặc dùng mã xem','oswa sèvi ak yon kòd'],code:['Viewing code','Mã xem','Kòd pou gade'],open:['Open report','Mở báo cáo','Louvri rapò a'],
+e1:['This viewing code is wrong or locked. Ask the Asset Management Department for a code.','Mã xem không đúng hoặc đã bị khóa. Liên hệ Phòng QLTS để lấy mã.','Kòd sa a pa bon oswa li bloke. Mande Depatman Jesyon Byen yon kòd.'],e2:['Could not load the data. Check the network and try again.','Chưa tải được dữ liệu. Kiểm tra mạng rồi thử lại.','Done yo pa chaje. Verifye rezo a epi eseye ankò.'],e3:['Showing the previous data.','Đang hiện dữ liệu cũ.','Ap montre ansyen done yo.'],e4:['The Excel library did not load. Check the network and reload the page.','Chưa tải được thư viện Excel. Kiểm tra mạng rồi tải lại trang.','Bibliyotèk Excel la pa chaje. Verifye rezo a epi rechaje paj la.'],
+tim:['Find item','Tìm mã hàng','Chèche atik'],tq:['Overview','Tổng quan','Rezime'],ng:['Issuers','Người xuất','Moun ki bay'],cn:['Destinations','Nơi nhận','Destinasyon'],ky:['By day / week / month','Theo ngày / tuần / tháng','Pa jou / semèn / mwa'],xn:['Control','Kiểm soát','Kontwòl'],rac:['Deleted','Đã xóa','Efase'],hh:['Items issued','Hàng đã xuất','Atik ki soti'],bb:['Certificates','Biên bản','Sètifika'],kt:['To check','Cần kiểm tra','Pou verifye'],
+p_d:['Today','Hôm nay','Jodi a'],p_w:['This week','Tuần này','Semèn sa a'],p_m:['This month','Tháng này','Mwa sa a'],p_p:['Last month','Tháng trước','Mwa pase'],p_a:['All','Tất cả','Tout'],from:['From','Từ','Depi'],to:['To','Đến','Jiska'],
+allG:['All issuers','Mọi người xuất','Tout moun ki bay'],allN:['All destinations','Mọi nơi nhận','Tout destinasyon'],allB:['All branches','Tất cả chi nhánh','Tout siksisal'],allP:['All other departments','Tất cả phòng ban khác','Tout lòt depatman'],allK:['All warehouses','Mọi kho','Tout depo'],merge:['Merge duplicate saves','Gộp bản lưu trùng','Mete kopi doub yo ansanm'],
+ph1:['Type an item code or name, e.g. 25783 or Wooden pole','Gõ mã hàng hoặc tên hàng, vd 25783 hoặc cột gỗ','Tape kòd oswa non atik, egz. 25783 oswa Wooden pole'],ph2:['Certificate no., name, item, serial, DC…','Số biên bản, tên, mã hàng, serial, DC…','Nimewo sètifika, non, atik, seri, DC…'],
+day:['Day','Ngày','Jou'],week:['Week','Tuần','Semèn'],month:['Month','Tháng','Mwa'],
+date:['Date','Ngày','Dat'],item:['Item','Tên hàng','Atik'],ma:['Code','Mã','Kòd'],qty:['Quantity','Số lượng','Kantite'],unit:['Unit','Đơn vị','Inite'],dest:['Destination','Nơi nhận','Destinasyon'],recv:['Receiver','Người nhận','Moun ki resevwa'],giver:['Issued by','Người xuất','Moun ki bay'],store:['Warehouse','Kho','Depo'],no:['No.','Số BB','No.'],lines:['Item lines','Dòng hàng','Liy atik'],certs:['Certificates','Biên bản','Sètifika'],total:['Total','Tổng','Total'],group:['Group','Nhóm','Gwoup'],last:['Last date','Lần cuối','Dènye dat'],
+f1:['{0} matching items','{0} mã hàng khớp','{0} atik jwenn'],f1s:['Select an item to see only its history.','Bấm một mặt hàng để chỉ xem lịch sử của hàng đó.','Chwazi yon atik pou wè istwa pa l sèlman.'],f0:['Recently issued items','Hàng xuất gần đây','Atik ki fèk soti'],hist:['Issue history','Lịch sử xuất','Istwa sòti'],hists:['{0} issues, newest first. Select a row to open the certificate.','{0} lần xuất, mới nhất ở trên. Bấm một dòng để mở biên bản.','{0} sòti, sa ki pi nouvo anwo. Chwazi yon liy pou louvri sètifika a.'],showAll:['Show all matching items','Xem lại mọi hàng khớp','Montre tout atik yo'],noItem:['No issue found for this item. Check the code or choose “All” for the period.','Không có lần xuất nào cho hàng này. Kiểm tra lại mã hoặc chọn thời gian “Tất cả”.','Pa gen sòti pou atik sa a. Verifye kòd la oswa chwazi “Tout” pou peryòd la.'],times:['{0} issues','{0} lần xuất','{0} sòti'],first:['first {0}','hiện {0} đầu','{0} premye'],
+k1:['certificates','biên bản','sètifika'],k2:['item lines','dòng hàng','liy atik'],k3:['issuers','người xuất','moun ki bay'],k4:['certificates to {0} branches','biên bản đi {0} chi nhánh','sètifika pou {0} siksisal'],dup:['The Sheet holds {0} certificate numbers for this period, but {1} of them are duplicate saves.','Sheet có {0} số biên bản trong khoảng này, nhưng {1} số là bản lưu trùng.','Fèy la gen {0} nimewo sètifika pou peryòd sa a, men {1} se kopi doub.'],dupY:['They are merged here.','Ở đây đã gộp lại.','Yo mete ansanm isit la.'],dupN:['They are being counted, so the figures are inflated.','Đang tính cả nên số liệu bị đội lên.','Y ap konte yo, kidonk chif yo twò wo.'],see:['See details','Xem chi tiết','Gade detay'],
+c1:['Certificates over time','Số biên bản theo thời gian','Sètifika selon tan'],c2:['Who issues the most','Ai xuất nhiều nhất','Kiyès ki bay plis'],c3:['Where goods go','Xuất đến đâu','Kote machandiz ale'],c2s:['Certificates and item lines. Select to filter.','Số biên bản và dòng hàng. Bấm để lọc.','Sètifika ak liy atik. Chwazi pou filtre.'],c3s:['Certificates by destination. Select to filter.','Số biên bản theo nơi nhận. Bấm để lọc.','Sètifika pa destinasyon. Chwazi pou filtre.'],ln:['lines','dòng','liy'],
+n1:['By issuer','Thống kê theo người xuất','Pa moun ki bay'],n1s:['Select a name to see what that person issued.','Bấm tên để xem người đó đã xuất những hàng gì.','Chwazi yon non pou wè sa moun nan bay.'],div:['Division','Bộ phận','Divizyon'],kinds:['Different items','Số loại hàng','Kalite atik'],toBr:['To branches','Đi chi nhánh','Pou siksisal'],brs:['Branches served','Chi nhánh đã xuất','Siksisal yo'],days:['Days active','Số ngày có xuất','Jou aktif'],n2:['Who issues to where','Ai xuất cho nơi nào','Kiyès ki bay kibò'],n2s:['Number of certificates.','Số biên bản.','Kantite sètifika.'],
+d1:['By destination','Thống kê theo nơi nhận','Pa destinasyon'],d1s:['The 8 branches first, then departments and internal. Select a name to see the goods received.','8 chi nhánh ở trên, sau đó là phòng ban và nội bộ. Bấm tên để xem hàng đã nhận.','8 siksisal yo anvan, apre depatman ak entèn. Chwazi yon non pou wè machandiz yo.'],
+y1:['Certificates by period','Theo dõi biên bản theo kỳ','Sètifika pa peryòd'],y1s:['Each cell is that person’s certificates. Select a period to list them.','Mỗi ô là số biên bản của người đó. Bấm kỳ để xem danh sách.','Chak kare se kantite sètifika moun nan. Chwazi yon peryòd pou wè lis la.'],per:['Period','Kỳ','Peryòd'],
+h1:['What was issued, and how much','Xuất gì, bao nhiêu','Kisa ki soti, konbyen'],h1s:['Quantities are added per item code and unit.','Số lượng cộng riêng theo từng mã hàng và đơn vị.','Kantite yo adisyone pa kòd ak inite.'],byG:['By issuer','Theo người xuất','Pa moun ki bay'],byN:['By destination','Theo nơi nhận','Pa destinasyon'],byH:['By item only','Chỉ theo hàng','Pa atik sèlman'],noCode:['no code','không mã','san kòd'],noQty:['{0} lines without quantity','{0} dòng thiếu SL','{0} liy san kantite'],miss:['missing','thiếu','manke'],
+b1s:['Select a row to see items, quantities and serials.','Bấm một dòng để xem hàng, số lượng, serial.','Chwazi yon liy pou wè atik, kantite ak seri.'],rem:['Remark','Ghi nhận','Remak'],sv:['saved {0} times','lưu {0} lần','anrejistre {0} fwa'],dupOf:['duplicate of {0}','trùng {0}','doub {0}'],more:['+{0} lines','+{0} dòng','+{0} liy'],cert:['Certificate','Biên bản','Sètifika'],ship:['Transport','Vận chuyển','Transpò'],dc:['DC / request','DC / tờ trình','DC / demann'],saved:['Saved at','Lưu lúc','Anrejistre'],dups:['Duplicate saves','Lưu trùng','Kopi doub'],near:['Probably edited from','Nghi sửa từ','Petèt korije soti nan'],note:['Note','Ghi chú','Nòt'],close:['Close','Đóng','Fèmen'],
+t1:['Duplicate saves','Biên bản lưu trùng','Kopi doub'],t1s:['{0} of {1} numbers repeat the same certificate: same date, issuer, receiver, items and quantities, within 2 hours, with no conflicting serial or driver. Only the last save is counted.','{0} trong {1} số là lưu lại cùng một biên bản: cùng ngày, người xuất, người nhận, hàng và số lượng, trong 2 giờ, serial và người chở không mâu thuẫn. Chỉ tính bản lưu cuối.','{0} sou {1} nimewo repete menm sètifika a: menm dat, moun ki bay, moun ki resevwa, atik ak kantite, nan 2 èdtan. Se dènye a sèlman ki konte.'],kept:['Counted','Bản được tính','Sa ki konte'],nsv:['Times saved','Số lần lưu','Konbyen fwa'],rep:['Duplicate numbers','Các số bị trùng','Nimewo doub'],none:['None.','Không có.','Pa genyen.'],
+t2:['Missing information or questions','Thiếu thông tin hoặc cần hỏi lại','Enfòmasyon ki manke'],t2s:['Counted after merging duplicates, with the current filters.','Tính trên biên bản đã gộp trùng, theo bộ lọc hiện tại.','Apre kopi doub yo fin mete ansanm, ak filtè yo.'],
+m1:['Probably edited and saved under a new number','Nghi sửa rồi lưu thành số mới','Petèt korije epi anrejistre ak nouvo nimewo'],m1s:['Shares most items with a certificate saved less than 30 minutes earlier for the same people. Still counted.','Giống quá nửa một biên bản cùng người giao, người nhận lưu trước đó trong 30 phút. Vẫn đang được tính.','Sanble ak yon sètifika menm moun yo te anrejistre mwens pase 30 minit anvan. Li toujou konte.'],m2:['No issuer','Không ghi người xuất','San moun ki bay'],m3:['No receiver or destination','Không ghi người nhận hoặc nơi nhận','San moun ki resevwa oswa destinasyon'],m4:['No warehouse','Không ghi kho xuất','San depo'],m5:['Item without quantity','Có dòng hàng không ghi số lượng','Atik san kantite'],m6:['Item without code','Có dòng hàng không có mã','Atik san kòd'],gap:['Numbers not in the Sheet','Số biên bản bị nhảy cóc','Nimewo ki pa nan fèy la'],
+empty:['No certificate matches these filters. Choose “All” or clear a filter.','Không có biên bản nào khớp bộ lọc. Chọn “Tất cả” hoặc bỏ bớt bộ lọc.','Pa gen sètifika ak filtè sa yo. Chwazi “Tout” oswa retire yon filtè.'],cap:['Showing the first {0}; Excel has all rows.','Đang hiện {0} dòng đầu; Excel có đủ.','Ap montre {0} premye yo; Excel gen tout.'],
+'@KG':['(Not recorded)','(Không ghi)','(Pa ekri)'],'@NB':['Internal (QLTS / Dumez)','Nội bộ QLTS / Dumez','Entèn (QLTS / Dumez)'],'@TRA':['Transmission (TRA)','Truyền dẫn (TRA)','Transmisyon (TRA)'],'@ELE':['Electro-mechanical (ELE)','Cơ điện (ELE)','Elektwo-mekanik (ELE)'],g_cn:['Branch','Chi nhánh','Siksisal'],g_nb:['Internal','Nội bộ','Entèn'],g_pb:['Other department','Phòng ban khác','Lòt depatman'],
+x_:['Not checked','Chưa kiểm tra','Poko verifye'],x_da:['Issued in system','Đã xuất hệ thống','Soti nan sistèm'],x_chua:['Not issued in system','Chưa xuất hệ thống','Poko soti nan sistèm'],x_sai:['Mismatch','Sai lệch','Pa koresponn'],x_cu:['changed after check','đã sửa sau khi xác nhận','chanje apre verifikasyon'],
+xs:['System status','Trạng thái hệ thống','Estati nan sistèm'],r1:['Control by issuer','Kiểm soát theo nhân viên','Kontwòl pa moun ki bay'],r1s:['How many of each person’s certificates are confirmed as issued in the system. Select a name to filter the list below.','Mỗi nhân viên có bao nhiêu biên bản đã xác nhận xuất hệ thống. Bấm tên để lọc danh sách bên dưới.','Konbyen sètifika chak moun ki konfime nan sistèm nan. Chwazi yon non pou filtre lis anba a.'],r2:['Certificates to control','Biên bản cần kiểm soát','Sètifika pou kontwole'],r2s:['Oldest first. Select a row to check the items and confirm.','Cũ nhất ở trên. Bấm một dòng để đối chiếu hàng và xác nhận.','Sa ki pi ansyen anwo. Chwazi yon liy pou verifye epi konfime.'],r2v:['Oldest first. Only accountants and admins can confirm.','Cũ nhất ở trên. Chỉ kế toán và admin được xác nhận.','Sa ki pi ansyen anwo. Se kontab ak admin sèlman ki ka konfime.'],pct:['Done','Hoàn thành','Fini'],age:['Days waiting','Số ngày chờ','Jou ap tann'],allS:['All','Tất cả','Tout'],sysno:['System slip no.','Số phiếu hệ thống','Nimewo fich sistèm'],by:['Checked by','Người xác nhận','Verifye pa'],
+cf:['Confirm in system','Xác nhận hệ thống','Konfime nan sistèm'],save:['Save confirmation','Lưu xác nhận','Anrejistre'],saving:['Saving…','Đang lưu…','Ap anrejistre…'],del:['Delete certificate','Xóa biên bản','Efase sètifika'],why:['Reason','Lý do','Rezon'],delq:['Delete {0} certificate numbers? They move to “Deleted” and can be restored.','Xóa {0} số biên bản? Các số này chuyển sang mục “Đã xóa” và khôi phục lại được.','Efase {0} nimewo sètifika? Y ap ale nan “Efase” epi ou ka remete yo.'],delb:['Delete','Xóa','Efase'],cancel:['Cancel','Hủy','Anile'],delD:['Delete {0} duplicate saves','Xóa {0} bản lưu trùng','Efase {0} kopi doub'],delDs:['Keeps the last save of each certificate. Deleted numbers may already be printed; keep the “Deleted” list for reference.','Giữ bản lưu cuối của mỗi biên bản. Số bị xóa có thể đã in ra giấy, nên danh sách “Đã xóa” vẫn giữ lại để đối chiếu.','Kenbe dènye kopi chak sètifika. Nimewo ki efase yo ka deja enprime; lis “Efase” a rete pou referans.'],
+z1:['Deleted certificates','Biên bản đã xóa','Sètifika efase'],z1s:['Restoring puts the certificate back in the Sheet with its old number.','Khôi phục sẽ đưa biên bản về lại Sheet với số cũ.','Remete l ap mete sètifika a tounen nan fèy la ak ansyen nimewo l.'],zt:['Deleted at','Xóa lúc','Efase nan'],zb:['Deleted by','Người xóa','Efase pa'],res:['Restore','Khôi phục','Remete'],done:['Saved.','Đã lưu.','Anrejistre.'],
+role_admin:['Admin','Admin','Admin'],role_ketoan:['Accountant','Kế toán','Kontab'],role_xem:['Viewer','Người xem','Moun k ap gade'],
+KHONG_QUYEN:['Your account is not allowed to do this.','Tài khoản của bạn không có quyền làm việc này.','Kont ou pa gen dwa fè sa.'],KHONG_THAY:['This certificate has changed or was deleted. Refresh and try again.','Biên bản này vừa thay đổi hoặc đã bị xóa. Bấm Cập nhật rồi thử lại.','Sètifika sa a chanje oswa efase. Mizajou epi eseye ankò.'],SO_DA_CO:['This number already exists in the Sheet, so it cannot be restored.','Số này đang có trong Sheet nên không khôi phục được.','Nimewo sa a deja nan fèy la, li pa ka remete.'],
+wd:['Sun,Mon,Tue,Wed,Thu,Fri,Sat','CN,T2,T3,T4,T5,T6,T7','Dim,Len,Mad,Mèk,Jed,Van,Sam']};
 if(typeof document!=='undefined'){
+const ST={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null||v===''?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const NN=['en','vi','ht'];let L=NN.includes(ST.get('qlts_lang'))?ST.get('qlts_lang'):'en';
+const t=(k,...a)=>(T[k]?T[k][NN.indexOf(L)]:k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const nm=x=>x&&x[0]==='@'?t(x):x,nhm=x=>x===KG?t(KG):t('g_'+x),tenH=o=>L==='vi'?o.ten:o.en;
+const LOC=()=>L==='en'?'en-US':'vi-VN',so=n=>n.toLocaleString(L==='en'?'en-US':'vi-VN',{maximumFractionDigits:2}),gio=x=>{const d=new Date(x);return dmy(iso(d))+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const tenKy=(s,k)=>k==='d'?t('wd').split(',')[D8(s).getDay()]+' '+dmy(s):k==='w'?t('week')+' '+soTuan(s)+' ('+dm(s)+'–'+dm(cong(s,6))+')':t('month')+' '+s.slice(5,7)+'/'+s.slice(0,4);
+const ngan=(s,k)=>k==='d'?dm(s):k==='w'?({en:'W',vi:'T',ht:'S'})[L]+soTuan(s):s.slice(5,7)+'/'+s.slice(2,4);
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const so=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2});
-let ALL=[],S={tab:'tq',pre:'m',f1:'',f2:'',g:'',n:'',k:'',ky:'d',hk:'g',q:'',gop:true},TEN='',LUC='',timer;
-const kho={get(){try{return localStorage.getItem('bcbb_ma')||''}catch{return ''}},set(v){try{v?localStorage.setItem('bcbb_ma',v):localStorage.removeItem('bcbb_ma')}catch{}}};
-let MA=kho.get();
-const TABS=[['tq','Tổng quan'],['ng','Người xuất'],['cn','Chi nhánh nhận'],['ky','Theo ngày / tuần / tháng'],['hh','Hàng hóa'],['bb','Danh sách biên bản'],['kt','Cần kiểm tra']];
-const PRE=[['d','Hôm nay'],['w','Tuần này'],['m','Tháng này'],['p','Tháng trước'],['a','Tất cả']];
-function datKy(p){const t=iso(new Date());S.pre=p;
-  if(p==='d')S.f1=S.f2=t;else if(p==='w'){S.f1=dauTuan(t);S.f2=cong(S.f1,6)}
-  else if(p==='m'){S.f1=t.slice(0,7)+'-01';S.f2=cong(kyTiep(S.f1,'m'),-1)}
-  else if(p==='p'){const c=t.slice(0,7)+'-01';S.f2=cong(c,-1);S.f1=S.f2.slice(0,7)+'-01'}
-  else if(p==='a'){const n=ALL.map(b=>b.ngay).filter(Boolean).sort();S.f1=n[0]||t;S.f2=n[n.length-1]||t}}
+const khoaTim=s=>sp(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const khop=(s,q)=>{s=khoaTim(s);return khoaTim(q).split(' ').every(w=>s.includes(w))};
+let VT='xem',RAC=null,ALL=[],S={xs:'?',tab:'tim',pre:'a',f1:'',f2:'',g:'',n:'',k:'',ky:'d',hk:'g',q:'',it:'',gop:true},TEN='',LUC='',timer,LOI_='';
+/* Mã gắn với người đang đăng nhập trang chủ: đổi người hoặc đăng xuất trang chủ thì bỏ mã cũ */
+const uPortal=()=>{try{const s=JSON.parse(localStorage.getItem('qlts_session')||sessionStorage.getItem('qlts_session')||'null');return s&&s.user&&s.user.username||''}catch{return''}};
+let MA=ST.get('bcbb_ma')||'';if(MA&&(ST.get('bcbb_u')||'')!==uPortal()){MA='';ST.set('bcbb_ma',null);try{sessionStorage.removeItem('natsso_bienban')}catch{}}
+const TABS=['tim','xn','tq','ng','cn','ky','hh','bb','kt','rac'],COQ=['tim','hh','bb'],kt2=()=>VT!=='xem',ad=()=>VT==='admin';
+function datKy(p){const n=iso(new Date());S.pre=p;
+  if(p==='d')S.f1=S.f2=n;else if(p==='w'){S.f1=dauTuan(n);S.f2=cong(S.f1,6)}else if(p==='m'){S.f1=n.slice(0,7)+'-01';S.f2=cong(kyTiep(S.f1,'m'),-1)}
+  else if(p==='p'){S.f2=cong(n.slice(0,7)+'-01',-1);S.f1=S.f2.slice(0,7)+'-01'}else if(p==='a'){const a=ALL.map(b=>b.ngay).filter(Boolean).sort();S.f1=a[0]||n;S.f2=a[a.length-1]||n}}
 const trongLoc=b=>(!S.f1||b.ngay>=S.f1)&&(!S.f2||b.ngay<=S.f2)&&(!S.g||b.g===S.g)&&(!S.n||(S.n[0]==='#'?b.nhom===S.n.slice(1):b.noi===S.n))&&(!S.k||b.kho===S.k);
 const loc=()=>ALL.filter(b=>trongLoc(b)&&(!S.gop||b.chinh));
-const opt=(v,t,c)=>`<option value="${E(v)}"${v===c?' selected':''}>${E(t)}</option>`;
+const opt=(v,x,c)=>`<option value="${E(v)}"${v===c?' selected':''}>${E(x)}</option>`;
+function veTinh(){document.documentElement.lang=L;document.title='NATCOM · '+t('title');$('ti').textContent=t('title');$('lg1').textContent=t('title');$('lg2').textContent=t('lg2');$('lgp').textContent=t('lgp');$('lg3').textContent=t('lg3');$('lg4').textContent=t('code');$('lgb').textContent=t('open');$('rf').textContent=t('refresh');$('lo').textContent=t('out');$('pr').textContent=t('print');$('l1').textContent=t('from');$('l2').textContent=t('to');$('l3').textContent=t('merge');$('ft').textContent=t('dept');$('lge').textContent=LOI_?t(LOI_):'';$('clr').setAttribute('aria-label',t('close'));
+  document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===L);b.setAttribute('aria-pressed',b.dataset.l===L)});if($('app').hidden)$('upd').textContent=t('dept')}
 function veLoc(){
-  $('pre').innerHTML=PRE.map(([k,t])=>`<button data-p="${k}" aria-pressed="${S.pre===k}">${t}</button>`).join('');
-  $('f1').value=S.f1;$('f2').value=S.f2;$('gop').checked=S.gop;
-  $('fg').innerHTML=opt('','Tất cả',S.g)+[...new Set(ALL.map(b=>b.g))].sort().map(x=>opt(x,x,S.g)).join('');
-  const noi=[...new Set(ALL.map(b=>b.noi))].sort(thuTuNoi);
-  $('fn').innerHTML=opt('','Tất cả',S.n)+opt('#Chi nhánh','Tất cả chi nhánh',S.n)+opt('#Phòng ban khác','Tất cả phòng ban khác',S.n)+noi.map(x=>opt(x,x,S.n)).join('');
-  $('fk').innerHTML=opt('','Tất cả',S.k)+[...new Set(ALL.map(b=>b.kho))].sort().map(x=>opt(x,x,S.k)).join('');
-  $('nav').innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${S.tab===k}">${t}</button>`).join('');
-}
-const bang=(th,rows,cls='')=>`<div class="tw"><table class="${cls}"><thead><tr>${th.map(h=>{const n=h[0]==='>';return`<th${n?' class="n"':''}>${E(n?h.slice(1):h)}</th>`}).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-const trong='<div class="emp">Không có biên bản nào trong khoảng lọc này. Thử chọn “Tất cả” hoặc bỏ bớt bộ lọc.</div>';
-const thanh=(a,attr)=>{const mx=Math.max(...a.map(x=>x[1]),1);return a.map(([k,v,p])=>`<button class="hbar" data-${attr}="${E(k)}" title="Bấm để lọc theo ${E(k)}"><span>${E(k)}</span><span class="t"><i style="width:${v/mx*65}%"></i><span class="v">${so(v)}${p?' · '+E(p):''}</span></span></button>`).join('')};
-const segKy=()=>`<div class="seg" role="group" aria-label="Gộp theo">${[['d','Ngày'],['w','Tuần'],['m','Tháng']].map(([k,t])=>`<button data-ky="${k}" aria-pressed="${S.ky===k}">${t}</button>`).join('')}</div>`;
-function dsKy(ds){const k=S.ky,c=new Map();ds.forEach(b=>{if(!b.ngay)return;const x=ky(b.ngay,k);c.has(x)||c.set(x,[]);c.get(x).push(b)});
-  const ks=[...c.keys()].sort();if(!ks.length)return[];const r=[];let x=ks[0];while(x<=ks[ks.length-1]){r.push([x,c.get(x)||[]]);x=kyTiep(x,k)}return r}
-function cot(ds){const r=dsKy(ds);if(!r.length)return trong;
-  const W=Math.max(320,$('v').clientWidth-36),H=230,L=34,B=26,T=20,mx=Math.max(...r.map(x=>x[1].length));
-  const st=[1,2,5,10,20,50,100,200,500].find(s=>mx/s<=5)||1000,top=Math.ceil(mx/st)*st,y=v=>T+(H-T-B)*(1-v/top),bw=(W-L)/r.length,w=Math.min(34,Math.max(2,bw-2)),buoc=Math.ceil(44/bw);
-  let g='';for(let v=0;v<=top;v+=st)g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#eee9e4':'#c2c2c2'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
-  r.forEach(([k,a],i)=>{const x=L+bw*i+(bw-w)/2,n=a.length,h=y(0)-y(n),q=Math.min(4,w/2,h);
-    if(n)g+=`<path d="M${x},${y(0)}v${-(h-q)}q0,${-q} ${q},${-q}h${w-2*q}q${q},0 ${q},${q}v${h-q}z" fill="#f47230"/>`;
-    if(n&&(n===mx||r.length<=16))g+=`<text class="val" x="${x+w/2}" y="${y(n)-5}" text-anchor="middle">${n}</text>`;
+  $('pre').innerHTML=['d','w','m','p','a'].map(k=>`<button data-p="${k}" aria-pressed="${S.pre===k}">${t('p_'+k)}</button>`).join('');$('f1').value=S.f1;$('f2').value=S.f2;$('gop').checked=S.gop;
+  $('fg').innerHTML=opt('',t('allG'),S.g)+[...new Set(ALL.map(b=>b.g))].sort().map(x=>opt(x,nm(x),S.g)).join('');
+  $('fn').innerHTML=opt('',t('allN'),S.n)+opt('#cn',t('allB'),S.n)+opt('#pb',t('allP'),S.n)+[...new Set(ALL.map(b=>b.noi))].sort(thuTuNoi).map(x=>opt(x,nm(x),S.n)).join('');
+  $('fk').innerHTML=opt('',t('allK'),S.k)+[...new Set(ALL.map(b=>b.kho))].sort().map(x=>opt(x,nm(x),S.k)).join('');
+  for(const[i,k]of[['fg','allG'],['fn','allN'],['fk','allK']])$(i).setAttribute('aria-label',t(k));
+  $('nav').innerHTML=TABS.filter(k=>k!=='rac'||ad()).map(k=>`<button role="tab" data-t="${k}" aria-selected="${S.tab===k}">${t(k)}</button>`).join('');
+  $('sb').hidden=!COQ.includes(S.tab);$('q').placeholder=t(S.tab==='bb'?'ph2':'ph1');$('q').setAttribute('aria-label',t(S.tab==='bb'?'ph2':'ph1'));if($('q').value!==S.q)$('q').value=S.q;$('clr').hidden=!S.q}
+const bang=(th,rows)=>`<div class="tw"><table><thead><tr>${th.map(h=>{const n=h[0]==='>';return`<th${n?' class="n"':''}>${E(n?h.slice(1):h)}</th>`}).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const trong=()=>`<div class="empty">${t('empty')}</div>`,sd=a=>a.reduce((s,b)=>s+b.hang.length,0),ma=h=>h.ma?`<span class="cd">${E(h.ma)}</span>`:`<span class="tag">${t('noCode')}</span>`;
+const thanh=(a,at)=>{const mx=Math.max(...a.map(x=>x[1]),1);return a.map(([k,v,p])=>`<button class="hbar" data-${at}="${E(k)}"><span>${E(nm(k))}</span><span class="t"><i style="width:${v/mx*60}%"></i><span class="v">${so(v)}${p?' · '+E(p):''}</span></span></button>`).join('')};
+const segKy=()=>`<div class="seg" role="group">${[['d','day'],['w','week'],['m','month']].map(([k,x])=>`<button data-ky="${k}" aria-pressed="${S.ky===k}">${t(x)}</button>`).join('')}</div>`;
+function dsKy(ds){const k=S.ky,c=new Map();ds.forEach(b=>{if(!b.ngay)return;const x=ky(b.ngay,k);c.has(x)||c.set(x,[]);c.get(x).push(b)});const ks=[...c.keys()].sort();if(!ks.length)return[];const r=[];let x=ks[0];while(x<=ks[ks.length-1]){r.push([x,c.get(x)||[]]);x=kyTiep(x,k)}return r}
+function cot(ds){const r=dsKy(ds);if(!r.length)return trong();
+  const W=Math.max(300,$('v').clientWidth-36),H=230,X=34,B=26,Y=20,mx=Math.max(...r.map(x=>x[1].length)),st=[1,2,5,10,20,50,100,200,500].find(s=>mx/s<=5)||1000,top=Math.ceil(mx/st)*st,y=v=>Y+(H-Y-B)*(1-v/top),bw=(W-X)/r.length,w=Math.min(34,Math.max(2,bw-2)),buoc=Math.ceil(44/bw);
+  let g='';for(let v=0;v<=top;v+=st)g+=`<line x1="${X}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#f1e7de':'#c9b9ab'}"/><text x="${X-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  r.forEach(([k,a],i)=>{const x=X+bw*i+(bw-w)/2,n=a.length,h=y(0)-y(n),q=Math.min(4,w/2,h);
+    if(n)g+=`<path d="M${x},${y(0)}v${-(h-q)}q0,${-q} ${q},${-q}h${w-2*q}q${q},0 ${q},${q}v${h-q}z" fill="#E28844"/>`;
+    if(n&&(n===mx||bw>=24))g+=`<text class="val" x="${x+w/2}" y="${y(n)-5}" text-anchor="middle">${n}</text>`;
     if(i%buoc===0)g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle">${ngan(k,S.ky)}</text>`;
-    g+=`<rect x="${L+bw*i}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" data-tip="${E(tenKy(k,S.ky)+' – '+n+' biên bản, '+a.reduce((s,b)=>s+b.hang.length,0)+' dòng hàng')}"/>`});
-  return`<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Số biên bản theo thời gian">${g}</svg>`}
-const dongBB=b=>`<tr data-d="${E(b.so)}" tabindex="0"><td class="nw"><b>${E(b.so)}</b></td><td class="nw">${dmy(b.ngay)}</td><td>${E(b.g)}</td><td>${E(b.n)}</td><td>${E(b.noi)}</td><td>${E(b.kho)}</td><td class="w">${E(b.hang[0].ten.slice(0,90))}${b.hang.length>1?` <span class="sub">+${b.hang.length-1} dòng</span>`:''}</td><td class="nw">${b.trung&&b.trung.length?`<span class="tag">lưu ${b.trung.length+1} lần</span>`:b.goc?`<span class="tag">trùng ${E(b.goc)}</span>`:''}</td></tr>`;
-const thBB=['Số','Ngày','Người xuất','Người nhận','Nơi nhận','Kho','Hàng hóa','Ghi nhận'];
-function tkNguoi(ds){return dem(ds,b=>b.g).map(([g,n])=>{const a=ds.filter(b=>b.g===g),ma=new Set;a.forEach(b=>b.hang.forEach(h=>ma.add(h.ma||khoaTen(h.ten))));const d=a.map(b=>b.ngay).filter(Boolean).sort();
-  return{g,n,bp:a[a.length-1].bpGiao.replace(/ - ASS_DEPT$/,''),dong:a.reduce((s,b)=>s+b.hang.length,0),ma:ma.size,cn:new Set(a.filter(b=>b.nhom==='Chi nhánh').map(b=>b.noi)),ch:a.filter(b=>b.nhom==='Chi nhánh').length,cuoi:d[d.length-1]||'',ngay:new Set(d).size}})}
+    g+=`<rect x="${X+bw*i}" y="${Y}" width="${bw}" height="${H-Y-B}" fill="transparent" data-tip="${E(tenKy(k,S.ky)+' – '+n+' '+t('k1')+', '+sd(a)+' '+t('k2'))}"/>`});
+  return`<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(t('c1'))}">${g}</svg>`}
+const dongBB=b=>`<tr data-d="${E(b.so)}" tabindex="0"><td class="nw"><b>${E(b.so)}</b></td><td class="nw">${dmy(b.ngay)}</td><td>${E(nm(b.g))}</td><td><span class="bt">${E(nm(b.noi))}</span></td><td>${E(nm(b.n))}</td><td>${E(nm(b.kho))}</td><td class="w">${E(tenH(b.hang[0]).slice(0,90))}${b.hang.length>1?` <span class="cd">${t('more',b.hang.length-1)}</span>`:''}</td><td class="nw">${xtag(b)}</td><td class="nw">${b.trung&&b.trung.length?`<span class="tag">${t('sv',b.trung.length+1)}</span>`:b.goc?`<span class="tag">${t('dupOf',E(b.goc))}</span>`:''}</td></tr>`;
+const xtag=b=>`<span class="st s${b.xs}">${t('x_'+b.xs)}</span>${b.xcu?` <span class="tag">${t('x_cu')}</span>`:''}`,ngayCho=b=>b.ngay?Math.max(0,Math.round((D8(iso(new Date()))-D8(b.ngay))/864e5)):0;
+const thBB=()=>[t('no'),t('date'),t('giver'),t('dest'),t('recv'),t('store'),t('item'),t('xs'),t('rem')];
+function tkNguoi(ds){return dem(ds,b=>b.g).map(([g,n])=>{const a=ds.filter(b=>b.g===g),m=new Set;a.forEach(b=>b.hang.forEach(h=>m.add(h.ma||khoaTen(h.ten))));const d=a.map(b=>b.ngay).filter(Boolean).sort(),c=a.filter(b=>b.nhom==='cn');
+  return{g,n,bp:a[a.length-1].bpGiao.replace(/ - ASS_DEPT$/,''),dong:sd(a),ma:m.size,cn:[...new Set(c.map(b=>b.noi))].sort(),ch:c.length,cuoi:d[d.length-1]||'',ngay:new Set(d).size}})}
 function maTran(ds){const g=dem(ds,b=>b.g).map(x=>x[0]),n=[...new Set(ds.map(b=>b.noi))].sort(thuTuNoi),c={};ds.forEach(b=>{const k=b.g+'¦'+b.noi;c[k]=(c[k]||0)+1});return{g,n,c}}
-function kiemTra(){const all=ALL.filter(trongLoc),c=all.filter(b=>b.chinh),p=b=>b.so;
-  const n=ALL.map(b=>+b.so).filter(Boolean).sort((a,b)=>a-b),co=new Set(n),mat=[];for(let i=n[0];i<n[n.length-1];i++)co.has(i)||mat.push(String(i).padStart(4,'0'));
-  return{trung:c.filter(b=>b.trung.length).sort((a,b)=>b.trung.length-a.trung.length),thua:all.filter(b=>!b.chinh).length,tong:all.length,mat,
-   muc:[['Nghi sửa rồi lưu lại thành số mới','Giống quá nửa một biên bản cùng người giao, người nhận lưu trước đó trong 30 phút. Vẫn đang được tính.',c.filter(b=>b.nghi)],
-    ['Không ghi người xuất','Không biết ai chịu trách nhiệm xuất hàng.',c.filter(b=>b.g===KG)],['Không ghi người nhận hoặc nơi nhận','Không xác định được hàng đi đâu.',c.filter(b=>b.n===KG||b.noi===KG)],
-    ['Không ghi kho xuất','Cột Store để trống.',c.filter(b=>b.kho===KG)],['Có dòng hàng không ghi số lượng','Các dòng này không cộng được vào tổng hàng hóa.',c.filter(b=>b.hang.some(h=>h.sl==null))],
-    ['Có dòng hàng không có mã','Gõ tay tên hàng, khó đối chiếu với hệ thống.',c.filter(b=>b.hang.some(h=>!h.ma))]]}}
+function kiemTra(){const all=ALL.filter(trongLoc),c=all.filter(b=>b.chinh),n=ALL.map(b=>+b.so).filter(Boolean).sort((a,b)=>a-b),co=new Set(n),mat=[];for(let i=n[0];i<n[n.length-1];i++)co.has(i)||mat.push(String(i).padStart(4,'0'));
+  return{trung:c.filter(b=>b.trung.length).sort((a,b)=>b.trung.length-a.trung.length),thua:all.length-c.length,tong:all.length,mat,muc:[['m1',c.filter(b=>b.nghi),'m1s'],['m2',c.filter(b=>b.g===KG)],['m3',c.filter(b=>b.n===KG||b.noi===KG)],['m4',c.filter(b=>b.kho===KG)],['m5',c.filter(b=>b.hang.some(h=>h.sl==null))],['m6',c.filter(b=>b.hang.some(h=>!h.ma))]]}}
+/* Tìm hàng: mỗi dòng = một lần xuất của một mặt hàng */
+const khoaH=h=>h.ma||khoaTen(h.ten);
+function timHang(ds){const r=[];ds.forEach(b=>b.hang.forEach(h=>{if(!S.q||khop(h.ma+' '+h.day+' '+h.sr,S.q))r.push({b,h,k:khoaH(h)})}));r.sort((x,y)=>x.b.ngay<y.b.ngay?1:x.b.ngay>y.b.ngay?-1:y.b.t-x.b.t);
+  const m=new Map();r.forEach(x=>{let o=m.get(x.k);if(!o)m.set(x.k,o={k:x.k,h:x.h,n:0,u:new Map,noi:new Set});o.n++;o.noi.add(x.b.noi);if(x.h.sl!=null)o.u.set(x.h.dv,(o.u.get(x.h.dv)||0)+x.h.sl)});
+  const it=[...m.values()];if(S.q){const q=khoaTim(S.q);it.sort((a,b)=>(khoaTim(b.h.ma)===q)-(khoaTim(a.h.ma)===q)||b.n-a.n)}return{r,it}}
+const tongU=u=>[...u].map(([d,s])=>so(s)+(d?' '+d:'')).join(' + ')||'–';
 const V={
-tq(ds){const dong=ds.reduce((s,b)=>s+b.hang.length,0),cn=ds.filter(b=>b.nhom==='Chi nhánh'),k=kiemTra();
-  return`<div class="card kp"><div><b>${so(ds.length)}</b><span>biên bản</span></div><div><b>${so(dong)}</b><span>dòng hàng</span></div><div><b>${new Set(ds.filter(b=>b.g!==KG).map(b=>b.g)).size}</b><span>người xuất</span></div><div><b>${so(cn.length)}</b><span>biên bản đi ${new Set(cn.map(b=>b.noi)).size} chi nhánh</span></div></div>
-  ${k.thua?`<div class="note">Sheet có ${so(k.tong)} số biên bản trong khoảng này, nhưng ${so(k.thua)} số là bản lưu trùng${S.gop?' và đã được gộp':' (đang tính cả, số liệu bị đội lên)'}. <button data-go="kt">Xem chi tiết</button></div>`:''}
-  <div class="card"><div class="ch"><div><h2>Số biên bản theo thời gian</h2><p class="sub">${dmy(S.f1)} – ${dmy(S.f2)}</p></div>${segKy()}</div>${cot(ds)}</div>
-  <div class="two"><div class="card"><h2>Ai xuất nhiều nhất</h2><p class="sub">Số biên bản và số dòng hàng. Bấm để lọc.</p>${ds.length?thanh(tkNguoi(ds).map(x=>[x.g,x.n,so(x.dong)+' dòng']),'g'):trong}</div>
-  <div class="card"><h2>Xuất đến đâu</h2><p class="sub">Số biên bản theo nơi nhận. Bấm để lọc.</p>${ds.length?thanh(dem(ds,b=>b.noi),'n'):trong}</div></div>`},
-ng(ds){const t=tkNguoi(ds),m=maTran(ds);if(!ds.length)return trong;
-  return`<div class="card"><h2>Thống kê theo người xuất</h2><p class="sub">Bấm tên để xem người đó đã xuất những hàng gì.</p>${bang(['Người xuất','Bộ phận','>Biên bản','>Dòng hàng','>Số loại hàng','>BB đi chi nhánh','Chi nhánh đã xuất','>Số ngày có xuất','Lần cuối'],t.map(x=>`<tr><td><button class="l" data-hg="${E(x.g)}">${E(x.g)}</button></td><td>${E(x.bp)}</td><td class="n">${so(x.n)}</td><td class="n">${so(x.dong)}</td><td class="n">${so(x.ma)}</td><td class="n">${so(x.ch)}</td><td>${E([...x.cn].sort().join(', '))}</td><td class="n">${x.ngay}</td><td class="nw">${dmy(x.cuoi)}</td></tr>`))}</div>
-  <div class="card"><h2>Ai xuất cho nơi nào</h2><p class="sub">Số biên bản của từng người cho từng nơi nhận.</p>${bang(['Người xuất',...m.n.map(x=>'>'+x),'>Tổng'],m.g.map(g=>`<tr><td class="nw">${E(g)}</td>${m.n.map(n=>`<td class="n">${m.c[g+'¦'+n]||''}</td>`).join('')}<td class="n"><b>${ds.filter(b=>b.g===g).length}</b></td></tr>`).concat(`<tr class="sum"><td>Tổng</td>${m.n.map(n=>`<td class="n">${ds.filter(b=>b.noi===n).length}</td>`).join('')}<td class="n">${ds.length}</td></tr>`))}</div>`},
-cn(ds){if(!ds.length)return trong;const n=[...new Set(ds.map(b=>b.noi))].sort(thuTuNoi);
-  return`<div class="card"><h2>Thống kê theo nơi nhận</h2><p class="sub">8 chi nhánh ở trên, sau đó là phòng ban khác và nội bộ kho. Bấm tên để xem hàng đã nhận.</p>${bang(['Nơi nhận','Nhóm','>Biên bản','>Dòng hàng','Người xuất (số BB)','Người nhận','Lần cuối'],n.map(x=>{const a=ds.filter(b=>b.noi===x),d=a.map(b=>b.ngay).sort();return`<tr><td class="nw"><button class="l" data-hn="${E(x)}">${E(x)}</button></td><td class="nw">${E(nhomNoi(x))}</td><td class="n">${a.length}</td><td class="n">${so(a.reduce((s,b)=>s+b.hang.length,0))}</td><td>${E(dem(a,b=>b.g).map(y=>y[0]+' ('+y[1]+')').join(', '))}</td><td>${E(dem(a,b=>b.n).map(y=>y[0]).join(', '))}</td><td class="nw">${dmy(d[d.length-1])}</td></tr>`}))}</div>`},
+tim(ds){const{r,it}=timHang(ds);if(S.it&&!it.some(o=>o.k===S.it))S.it='';if(!it.length)return`<div class="empty">${t('noItem')}</div>`;
+  const ch=S.it||(it.length===1?it[0].k:''),x=ch?r.filter(y=>y.k===ch):r,c=x.slice(0,300);let dst='';
+  if(ch){const m=new Map();x.forEach(y=>{const o=m.get(y.b.noi)||m.set(y.b.noi,new Map).get(y.b.noi);if(y.h.sl!=null)o.set(y.h.dv,(o.get(y.h.dv)||0)+y.h.sl)});dst=`<div class="dst">${[...m].sort((a,b)=>thuTuNoi(a[0],b[0])).map(([n,u])=>`<span class="bt">${E(nm(n))}: ${E(tongU(u))}</span>`).join('')}</div>`}
+  return`<div class="ch"><div><h2 style="font-size:16.5px;margin:0">${S.q?t('f1',so(it.length)):t('f0')}</h2><p class="sub">${t('f1s')}</p></div>${S.it?`<button class="btn" data-it="">${t('showAll')}</button>`:''}</div>
+  <div class="items">${it.slice(0,S.q?60:12).map(o=>`<button class="oc" data-it="${E(o.k)}" aria-pressed="${o.k===ch}">${ma(o.h)}<b>${E(tenH(o.h))}</b><span class="v">${E(tongU(o.u))}</span><span class="s"> · ${t('times',o.n)} · ${E([...o.noi].sort(thuTuNoi).map(nm).join(', '))}</span></button>`).join('')}</div>
+  <div class="card hist"><h2>${t('hist')}${ch?' – '+E(tenH(x[0].h)):''}</h2><p class="sub">${t('hists',so(x.length))}${x.length>300?' '+t('cap',300):''}</p>${dst}${bang([t('date'),t('item'),'>'+t('qty'),t('dest'),t('recv'),t('giver'),t('store'),t('no')],c.map(({b,h})=>`<tr data-d="${E(b.so)}" tabindex="0"><td class="nw dt">${dmy(b.ngay)}</td><td class="w it">${ma(h)} ${E(tenH(h))}</td><td class="n sl">${h.sl==null?(E(h.slg)||`<span class="tag">${t('miss')}</span>`):`<span class="q">${so(h.sl)}</span> ${E(h.dv)}`}</td><td class="to"><span class="bt">${E(nm(b.noi))}</span></td><td class="ng" data-l="${t('recv')}">${E(nm(b.n))}</td><td class="gi" data-l="${t('giver')}">${E(nm(b.g))}</td><td class="k">${E(nm(b.kho))}</td><td class="nw no">${E(b.so)}</td></tr>`))}</div>`},
+tq(ds){const cn=ds.filter(b=>b.nhom==='cn'),k=kiemTra();
+  return`<div class="card kp"><div><b>${so(ds.length)}</b><span>${t('k1')}</span></div><div><b>${so(sd(ds))}</b><span>${t('k2')}</span></div><div><b>${new Set(ds.filter(b=>b.g!==KG).map(b=>b.g)).size}</b><span>${t('k3')}</span></div><div><b>${so(cn.length)}</b><span>${t('k4',new Set(cn.map(b=>b.noi)).size)}</span></div></div>
+  ${k.thua?`<div class="note">${t('dup',so(k.tong),so(k.thua))} ${t(S.gop?'dupY':'dupN')} <button data-t="kt">${t('see')}</button></div>`:''}
+  <div class="card"><div class="ch"><div><h2>${t('c1')}</h2><p class="sub">${dmy(S.f1)} – ${dmy(S.f2)}</p></div>${segKy()}</div>${cot(ds)}</div>
+  <div class="two"><div class="card"><h2>${t('c2')}</h2><p class="sub">${t('c2s')}</p>${ds.length?thanh(tkNguoi(ds).map(x=>[x.g,x.n,so(x.dong)+' '+t('ln')]),'g'):trong()}</div><div class="card"><h2>${t('c3')}</h2><p class="sub">${t('c3s')}</p>${ds.length?thanh(dem(ds,b=>b.noi),'n'):trong()}</div></div>`},
+ng(ds){if(!ds.length)return trong();const a=tkNguoi(ds),m=maTran(ds);
+  return`<div class="card"><h2>${t('n1')}</h2><p class="sub">${t('n1s')}</p>${bang([t('giver'),t('div'),'>'+t('certs'),'>'+t('lines'),'>'+t('kinds'),'>'+t('toBr'),t('brs'),'>'+t('days'),t('last')],a.map(x=>`<tr><td><button class="l" data-hg="${E(x.g)}">${E(nm(x.g))}</button></td><td>${E(x.bp)}</td><td class="n">${so(x.n)}</td><td class="n">${so(x.dong)}</td><td class="n">${so(x.ma)}</td><td class="n">${so(x.ch)}</td><td>${E(x.cn.join(', '))}</td><td class="n">${x.ngay}</td><td class="nw">${dmy(x.cuoi)}</td></tr>`))}</div>
+  <div class="card"><h2>${t('n2')}</h2><p class="sub">${t('n2s')}</p>${bang([t('giver'),...m.n.map(x=>'>'+nm(x)),'>'+t('total')],m.g.map(g=>`<tr><td class="nw">${E(nm(g))}</td>${m.n.map(n=>`<td class="n">${m.c[g+'¦'+n]||''}</td>`).join('')}<td class="n"><b>${ds.filter(b=>b.g===g).length}</b></td></tr>`).concat(`<tr class="sum"><td>${t('total')}</td>${m.n.map(n=>`<td class="n">${ds.filter(b=>b.noi===n).length}</td>`).join('')}<td class="n">${ds.length}</td></tr>`))}</div>`},
+cn(ds){if(!ds.length)return trong();
+  return`<div class="card"><h2>${t('d1')}</h2><p class="sub">${t('d1s')}</p>${bang([t('dest'),t('group'),'>'+t('certs'),'>'+t('lines'),t('giver'),t('recv'),t('last')],[...new Set(ds.map(b=>b.noi))].sort(thuTuNoi).map(x=>{const a=ds.filter(b=>b.noi===x),d=a.map(b=>b.ngay).sort();return`<tr><td class="nw"><button class="l" data-hn="${E(x)}">${E(nm(x))}</button></td><td class="nw">${E(nhm(nhomNoi(x)))}</td><td class="n">${a.length}</td><td class="n">${so(sd(a))}</td><td>${E(dem(a,b=>b.g).map(y=>nm(y[0])+' ('+y[1]+')').join(', '))}</td><td>${E(dem(a,b=>b.n).map(y=>nm(y[0])).join(', '))}</td><td class="nw">${dmy(d[d.length-1])}</td></tr>`}))}</div>`},
 ky(ds){const r=dsKy(ds).filter(x=>x[1].length).reverse(),g=dem(ds,b=>b.g).map(x=>x[0]);
-  return`<div class="card"><div class="ch"><div><h2>Theo dõi biên bản theo kỳ</h2><p class="sub">Mỗi ô là số biên bản của người đó trong kỳ. Bấm kỳ để lọc.</p></div>${segKy()}</div>${cot(ds)}${r.length?bang(['Kỳ','>Biên bản','>Dòng hàng','>Đi chi nhánh',...g.map(x=>'>'+x)],r.map(([k,a])=>`<tr><td class="nw"><button class="l" data-k="${k}">${tenKy(k,S.ky)}</button></td><td class="n"><b>${a.length}</b></td><td class="n">${so(a.reduce((s,b)=>s+b.hang.length,0))}</td><td class="n">${a.filter(b=>b.nhom==='Chi nhánh').length}</td>${g.map(x=>`<td class="n">${a.filter(b=>b.g===x).length||''}</td>`).join('')}</tr>`)):''}</div>`},
-hh(ds){const q=khoaTim(S.q),a=gomHang(ds,S.hk).filter(o=>!q||khoaTim(o.ai+' '+o.ma+' '+o.ten).includes(q)),c=a.slice(0,400),ai=S.hk!=='h';
-  return`<div class="card"><div class="ch"><div><h2>Xuất gì, bao nhiêu</h2><p class="sub">Số lượng cộng riêng theo từng mã hàng và đơn vị. ${so(a.length)} dòng${a.length>400?', hiện 400 dòng đầu (Excel có đủ)':''}.</p></div><div class="seg" role="group" aria-label="Xem theo">${[['g','Theo người xuất'],['n','Theo nơi nhận'],['h','Chỉ theo hàng']].map(([k,t])=>`<button data-hk="${k}" aria-pressed="${S.hk===k}">${t}</button>`).join('')}</div></div>
-  <p><input class="sr" id="q" type="search" placeholder="Tìm tên, mã hàng, người…" aria-label="Tìm hàng hóa" value="${E(S.q)}"></p>
-  ${a.length?bang([...(ai?[S.hk==='g'?'Người xuất':'Nơi nhận']:[]),'Mã','Tên hàng','>Số lượng','Đơn vị','>Biên bản',S.hk==='g'?'Nơi nhận':'Người xuất'],c.map(o=>`<tr>${ai?`<td class="nw">${E(o.ai)}</td>`:''}<td class="nw">${E(o.ma)||'<span class="tag">không mã</span>'}</td><td class="w">${E(o.ten)}</td><td class="n"><b>${so(o.sl)}</b>${o.thieu?`<br><span class="tag">${o.thieu} dòng thiếu SL</span>`:''}</td><td>${E(o.dv)}</td><td class="n">${o.bb.size}</td><td>${E([...(S.hk==='g'?o.n:o.g)].sort(S.hk==='g'?thuTuNoi:undefined).join(', '))}</td></tr>`)):trong}</div>`},
-bb(ds){const q=khoaTim(S.q),a=ds.filter(b=>!q||khoaTim([b.so,b.g,b.n,b.noi,b.dc,b.kho,b.vc,...b.hang.map(h=>h.ma+' '+h.day+' '+h.sr+' '+h.gc)].join(' ')).includes(q)).reverse(),c=a.slice(0,400);
-  return`<div class="card"><h2>Danh sách biên bản</h2><p class="sub">${so(a.length)} biên bản${a.length>400?', hiện 400 bản mới nhất':''}. Bấm một dòng để xem đầy đủ hàng, số lượng, serial.</p><p><input class="sr" id="q" type="search" placeholder="Số BB, tên, mã hàng, serial, DC…" aria-label="Tìm biên bản" value="${E(S.q)}"></p>${a.length?bang(thBB,c.map(dongBB)):trong}</div>`},
+  return`<div class="card"><div class="ch"><div><h2>${t('y1')}</h2><p class="sub">${t('y1s')}</p></div>${segKy()}</div>${cot(ds)}${r.length?bang([t('per'),'>'+t('certs'),'>'+t('lines'),'>'+t('toBr'),...g.map(x=>'>'+nm(x))],r.map(([k,a])=>`<tr><td class="nw"><button class="l" data-k="${k}">${tenKy(k,S.ky)}</button></td><td class="n"><b>${a.length}</b></td><td class="n">${so(sd(a))}</td><td class="n">${a.filter(b=>b.nhom==='cn').length}</td>${g.map(x=>`<td class="n">${a.filter(b=>b.g===x).length||''}</td>`).join('')}</tr>`)):''}</div>`},
+hh(ds){const a=gomHang(ds,S.hk).filter(o=>!S.q||khop(nm(o.ai)+' '+o.ma+' '+o.ten+' '+o.en,S.q)),c=a.slice(0,400),ai=S.hk!=='h';
+  return`<div class="card"><div class="ch"><div><h2>${t('h1')}</h2><p class="sub">${t('h1s')}${a.length>400?' '+t('cap',400):''}</p></div><div class="seg" role="group">${[['g','byG'],['n','byN'],['h','byH']].map(([k,x])=>`<button data-hk="${k}" aria-pressed="${S.hk===k}">${t(x)}</button>`).join('')}</div></div>
+  ${a.length?bang([...(ai?[t(S.hk==='g'?'giver':'dest')]:[]),t('ma'),t('item'),'>'+t('qty'),t('unit'),'>'+t('certs'),t(S.hk==='g'?'dest':'giver')],c.map(o=>`<tr>${ai?`<td class="nw">${E(nm(o.ai))}</td>`:''}<td>${ma(o)}</td><td class="w"><button class="l" data-xem="${E(o.ma||o.ten)}">${E(tenH(o))}</button></td><td class="n"><span class="q">${so(o.sl)}</span>${o.thieu?`<br><span class="tag">${t('noQty',o.thieu)}</span>`:''}</td><td>${E(o.dv)}</td><td class="n">${o.bb.size}</td><td>${E([...(S.hk==='g'?o.n:o.g)].sort(S.hk==='g'?thuTuNoi:undefined).map(nm).join(', '))}</td></tr>`)):trong()}</div>`},
+bb(ds){const a=ds.filter(b=>!S.q||khop([b.so,b.g,b.n,nm(b.noi),b.dc,b.kho,b.vc,...b.hang.map(h=>h.ma+' '+h.day+' '+h.sr+' '+h.gc)].join(' '),S.q)).reverse();
+  return`<div class="card"><h2>${t('bb')} (${so(a.length)})</h2><p class="sub">${t('b1s')}${a.length>400?' '+t('cap',400):''}</p>${a.length?bang(thBB(),a.slice(0,400).map(dongBB)):trong()}</div>`},
+xn(ds0){const ds=ds0.filter(b=>b.chinh);if(!ds.length)return trong();const c=x=>ds.filter(b=>b.xs===x).length,K=['','chua','sai','da'],l=ds.filter(b=>S.xs==='*'||(S.xs==='?'?b.xs!=='da':b.xs===S.xs.slice(1))).sort((a,b)=>a.ngay<b.ngay?-1:a.ngay>b.ngay?1:a.t-b.t),p=n=>Math.round(n*100);
+  return`<div class="card kp">${K.map(x=>`<div><b>${so(c(x))}</b><span>${t('x_'+x)}</span></div>`).join('')}</div>
+  <div class="card"><h2>${t('r1')}</h2><p class="sub">${t('r1s')}</p>${bang([t('giver'),'>'+t('certs'),...K.map(x=>'>'+t('x_'+x)),'>'+t('pct')],dem(ds,b=>b.g).map(([g,n])=>{const a=ds.filter(b=>b.g===g),d=a.filter(b=>b.xs==='da').length;return`<tr><td class="nw"><button class="l" data-g="${E(g)}">${E(nm(g))}</button></td><td class="n">${n}</td>${K.map(x=>`<td class="n">${a.filter(b=>b.xs===x).length||''}</td>`).join('')}<td class="n"><b>${p(d/n)}%</b></td></tr>`}).concat(`<tr class="sum"><td>${t('total')}</td><td class="n">${ds.length}</td>${K.map(x=>`<td class="n">${c(x)}</td>`).join('')}<td class="n">${p(c('da')/ds.length)}%</td></tr>`))}</div>
+  <div class="card"><div class="ch"><div><h2>${t('r2')} (${so(l.length)})</h2><p class="sub">${t(kt2()?'r2s':'r2v')}${l.length>400?' '+t('cap',400):''}</p></div><div class="seg" role="group">${[['?',({en:'Not done',vi:'Chưa xong',ht:'Poko fini'})[L]],...K.map(x=>['.'+x,t('x_'+x)]),['*',t('allS')]].map(([k,x])=>`<button data-xs="${k}" aria-pressed="${S.xs===k}">${x}</button>`).join('')}</div></div>
+  ${l.length?bang([t('no'),t('date'),'>'+t('age'),t('giver'),t('dest'),t('recv'),t('item'),t('xs'),t('sysno'),t('by')],l.slice(0,400).map(b=>`<tr data-d="${E(b.so)}" tabindex="0"><td><b>${E(b.so)}</b></td><td class="nw">${dmy(b.ngay)}</td><td class="n">${b.xs==='da'?'':ngayCho(b)}</td><td>${E(nm(b.g))}</td><td><span class="bt">${E(nm(b.noi))}</span></td><td>${E(nm(b.n))}</td><td class="w">${E(tenH(b.hang[0]).slice(0,80))}${b.hang.length>1?` <span class="cd">${t('more',b.hang.length-1)}</span>`:''}</td><td class="nw">${xtag(b)}</td><td>${E(b.xn?b.xn[3]:'')}</td><td>${b.xn?E(b.xn[5])+'<br><span class="cd">'+gio(b.xn[6])+'</span>':''}</td></tr>`)):`<p>${t('none')}</p>`}</div>`},
+rac(){if(!RAC){taiRac();return`<div class="empty">${t('loading')}</div>`}
+  return`<div class="card"><h2>${t('z1')} (${RAC.length})</h2><p class="sub">${t('z1s')}</p>${RAC.length?bang([t('no'),t('date'),t('giver'),t('recv'),t('item'),'>'+t('lines'),t('zt'),t('zb'),t('why'),''],RAC.map((r,i)=>`<tr><td><b>${E(r.so)}</b></td><td class="nw">${dmy(r.ngay)}</td><td>${E(r.giao)}</td><td>${E(r.nhan)}</td><td class="w">${E(r.hang)}</td><td class="n">${r.dong}</td><td class="nw">${gio(r.luc)}</td><td>${E(r.ai)}</td><td>${E(r.lyDo)}</td><td><button class="btn" data-res="${i}">${t('res')}</button></td></tr>`)):`<p>${t('none')}</p>`}</div>`},
 kt(){const k=kiemTra();
-  return`<div class="card"><h2>Biên bản lưu trùng</h2><p class="sub">${so(k.thua)} trong ${so(k.tong)} số biên bản là lưu lại cùng một nội dung: cùng ngày, người xuất, người nhận, hàng và số lượng, trong vòng 2 giờ, serial và người chở không mâu thuẫn. Báo cáo chỉ tính bản lưu cuối.</p>${k.trung.length?bang(['Bản được tính','Ngày','Người xuất','Người nhận','Nơi nhận','>Số lần lưu','Các số bị trùng'],k.trung.map(b=>`<tr data-d="${E(b.so)}" tabindex="0"><td><b>${E(b.so)}</b></td><td class="nw">${dmy(b.ngay)}</td><td>${E(b.g)}</td><td>${E(b.n)}</td><td>${E(b.noi)}</td><td class="n">${b.trung.length+1}</td><td class="w">${E(b.trung.map(x=>x.so).join(', '))}</td></tr>`)):'<p>Không có bản trùng.</p>'}</div>
-  <div class="card"><h2>Thiếu thông tin hoặc cần hỏi lại</h2><p class="sub">Tính trên biên bản đã gộp trùng, theo bộ lọc hiện tại.</p>${k.muc.map(([t,m,a])=>`<details><summary>${t}: ${so(a.length)} biên bản</summary><p class="sub">${m}</p>${a.length?bang(thBB,a.slice().reverse().map(dongBB)):''}</details>`).join('')}
-  <details><summary>Số biên bản bị nhảy cóc: ${k.mat.length} số</summary><p class="sub">Không có trong Sheet (tính trên toàn bộ dữ liệu).</p><p>${k.mat.join(', ')}</p></details></div>`}
+  return`<div class="card"><h2>${t('t1')}</h2><p class="sub">${t('t1s',so(k.thua),so(k.tong))}</p>${ad()&&k.thua?`<p><button class="btn bad" data-xoatrung>${t('delD',k.trung.reduce((s,b)=>s+b.trung.length,0))}</button></p>`:''}${k.trung.length?bang([t('kept'),t('date'),t('giver'),t('recv'),t('dest'),'>'+t('nsv'),t('rep')],k.trung.map(b=>`<tr data-d="${E(b.so)}" tabindex="0"><td><b>${E(b.so)}</b></td><td class="nw">${dmy(b.ngay)}</td><td>${E(nm(b.g))}</td><td>${E(nm(b.n))}</td><td>${E(nm(b.noi))}</td><td class="n">${b.trung.length+1}</td><td class="w">${E(b.trung.map(x=>x.so).join(', '))}</td></tr>`)):`<p>${t('none')}</p>`}</div>
+  <div class="card"><h2>${t('t2')}</h2><p class="sub">${t('t2s')}</p>${k.muc.map(([x,a,m])=>`<details><summary>${t(x)}: ${so(a.length)}</summary>${m?`<p class="sub">${t(m)}</p>`:''}${a.length?bang(thBB(),a.slice().reverse().map(dongBB)):''}</details>`).join('')}<details><summary>${t('gap')}: ${k.mat.length}</summary><p>${k.mat.join(', ')}</p></details></div>`}
 };
-const khoaTim=s=>sp(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
-function ve(){veLoc();$('v').innerHTML=V[S.tab](loc());$('upd').textContent=`Phòng Quản lý tài sản – Natcom · ${TEN} · dữ liệu lúc ${new Date(LUC).toLocaleString('vi-VN')}`}
-function moBB(s){const b=ALL.find(x=>x.so===s);if(!b)return;
-  $('dlg').innerHTML=`<div class="dh"><h2>Biên bản ${E(b.so)} – ${dmy(b.ngay)}</h2><button class="x" data-x>Đóng</button></div><div class="db"><dl><dt>Người xuất</dt><dd>${E(b.g)}${b.bpGiao?' – '+E(b.bpGiao):''}</dd><dt>Người nhận</dt><dd>${E(b.n)}${b.bpNhan?' – '+E(b.bpNhan):''}</dd><dt>Nơi nhận</dt><dd>${E(b.noi)}</dd><dt>Kho</dt><dd>${E(b.kho)}</dd><dt>Vận chuyển</dt><dd>${E([b.vc,b.xe].filter(Boolean).join(' – '))||KG}</dd><dt>DC / tờ trình</dt><dd>${E(b.dc)||KG}</dd><dt>Lưu lúc</dt><dd>${b.t?new Date(b.t).toLocaleString('vi-VN'):''}</dd>${b.trung&&b.trung.length?`<dt>Lưu trùng</dt><dd>${E(b.trung.map(x=>x.so).join(', '))}</dd>`:''}${b.nghi?`<dt>Nghi sửa từ</dt><dd>${E(b.nghi)}</dd>`:''}</dl>${bang(['>#','Mã','Tên hàng','>SL','Đơn vị','Serial','Ghi chú'],b.hang.map((h,i)=>`<tr><td class="n">${i+1}</td><td>${E(h.ma)}</td><td class="w">${E(h.day)}</td><td class="n">${h.sl==null?E(h.slg)||'<span class="tag">thiếu</span>':so(h.sl)}</td><td>${E(h.dv)}</td><td class="w">${E(h.sr)}</td><td>${E(h.gc)}</td></tr>`))}</div>`;$('dlg').showModal()}
-function excel(){if(!window.XLSX){$('upd').textContent='Chưa tải được thư viện Excel. Kiểm tra mạng rồi tải lại trang.';return}
-  const ds=loc(),W=XLSX.utils.book_new(),m=maTran(ds),k=kiemTra(),add=(n,a,w)=>{const s=XLSX.utils.aoa_to_sheet(a);s['!cols']=w.map(x=>({wch:x}));s['!autofilter']=a.length>1?{ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:a.length-1,c:a[0].length-1}})}:undefined;XLSX.utils.book_append_sheet(W,s,n)};
-  add('Người xuất',[['Người xuất','Bộ phận','Biên bản','Dòng hàng','Số loại hàng','BB đi chi nhánh','Chi nhánh','Số ngày có xuất','Lần cuối'],...tkNguoi(ds).map(x=>[x.g,x.bp,x.n,x.dong,x.ma,x.ch,[...x.cn].sort().join(', '),x.ngay,dmy(x.cuoi)])],[28,34,10,10,12,15,36,15,12]);
-  add('Người x Nơi nhận',[['Người xuất',...m.n,'Tổng'],...m.g.map(g=>[g,...m.n.map(n=>m.c[g+'¦'+n]||0),ds.filter(b=>b.g===g).length])],[28,...m.n.map(()=>12),8]);
-  const o=S.ky,g=m.g;for(const[x,t]of[['d','Theo ngày'],['w','Theo tuần'],['m','Theo tháng']]){S.ky=x;add(t,[['Kỳ','Biên bản','Dòng hàng','Đi chi nhánh',...g],...dsKy(ds).filter(r=>r[1].length).map(([a,b])=>[tenKy(a,x),b.length,b.reduce((s,c)=>s+c.hang.length,0),b.filter(c=>c.nhom==='Chi nhánh').length,...g.map(y=>b.filter(c=>c.g===y).length)])],[24,10,10,13,...g.map(()=>18)])}S.ky=o;
-  for(const[x,t,h]of[['g','Hàng theo người','Người xuất'],['n','Hàng theo nơi nhận','Nơi nhận']])add(t,[[h,'Mã','Tên hàng','Số lượng','Đơn vị','Biên bản','Dòng thiếu SL'],...gomHang(ds,x).map(r=>[r.ai,r.ma,r.ten,r.sl,r.dv,r.bb.size,r.thieu])],[26,10,70,11,9,9,13]);
-  add('Chi tiết biên bản',[['Số','Ngày','Người xuất','Người nhận','Nơi nhận','Nhóm','Kho','DC','Vận chuyển','Mã','Tên hàng','Số lượng','Đơn vị','Serial','Ghi chú'],...ds.flatMap(b=>b.hang.map(h=>[b.so,dmy(b.ngay),b.g,b.n,b.noi,b.nhom,b.kho,b.dc,b.vc,h.ma,h.ten,h.sl??h.slg,h.dv,h.sr.slice(0,32000),h.gc]))],[7,11,24,24,14,14,24,26,20,9,60,9,8,30,30]);
-  add('Biên bản trùng',[['Bản được tính','Ngày','Người xuất','Người nhận','Nơi nhận','Số lần lưu','Các số bị trùng'],...k.trung.map(b=>[b.so,dmy(b.ngay),b.g,b.n,b.noi,b.trung.length+1,b.trung.map(x=>x.so).join(', ')])],[14,11,24,24,14,11,80]);
-  XLSX.writeFile(W,`Bao cao bien ban ${S.f1} den ${S.f2}.xlsx`)}
-async function tai(){
-  const r=await fetch(API,{method:'POST',body:JSON.stringify({ma:MA})});const j=await r.json();
-  if(!j.ok)throw Error(j.loi);ALL=xuLy(j.bienBan);TEN=j.ten;LUC=j.luc}
-const LOI=e=>e.message==='MA_SAI'?'Mã xem không đúng hoặc đã bị khóa. Hỏi quản lý để lấy mã.':'Chưa tải được dữ liệu. Kiểm tra mạng rồi thử lại.';
-function raLogin(m){clearInterval(timer);$('app').hidden=true;$('login').hidden=false;$('lge').textContent=m||''}
-async function vao(){ $('lgb').disabled=true;$('lgb').textContent='Đang tải…';
-  try{await tai();kho.set(MA);datKy(S.pre);$('login').hidden=true;$('app').hidden=false;ve();clearInterval(timer);timer=setInterval(()=>moi(true),3e5)}
-  catch(e){if(e.message==='MA_SAI')kho.set('');raLogin(LOI(e))}
-  $('lgb').disabled=false;$('lgb').textContent='Mở báo cáo'}
-async function moi(ngam){if(ngam&&(document.hidden||$('dlg').open||document.activeElement===$('q')))return;const b=$('rf');b.disabled=true;b.textContent='Đang tải…';
-  try{await tai();if(S.pre==='a')datKy('a');ve()}catch(e){if(e.message==='MA_SAI'){kho.set('');raLogin(LOI(e))}else $('upd').textContent=LOI(e)+' Đang hiện dữ liệu cũ.'}b.disabled=false;b.textContent='Cập nhật'}
+function ve(){veTinh();if($('app').hidden)return;veLoc();$('v').innerHTML=V[S.tab](loc());$('upd').textContent=`${TEN?nmTen()+' ('+t('role_'+VT)+') · ':''}${t('upd')} ${gio(LUC)}`}
+const nmTen=()=>{try{const s=JSON.parse(localStorage.getItem('qlts_session')||sessionStorage.getItem('qlts_session')||'null');return s&&s.user&&s.user.name||TEN}catch{return TEN}};
+let DANG='',XN=[];
+/* Gắn trạng thái xác nhận; biên bản trùng dùng chung trạng thái với bản được tính */
+function ganXN(){const m=new Map(XN.map(r=>[r[0],r]));ALL.forEach(b=>{const l=[b,...(b.trung||[])].map(x=>[x,m.get(x.so)]).filter(x=>x[1]),d=l.find(([x,r])=>r[1]===x.luc);b.xn=(d||l[0]||[])[1]||null;b.xcu=!!b.xn&&!d;b.xs=b.xn&&!b.xcu?b.xn[2]:''})}
+function moBB(s){const b=ALL.find(x=>x.so===s);if(!b)return;DANG=s;const d=(k,v)=>`<dt>${t(k)}</dt><dd>${v||t(KG)}</dd>`;
+  $('dlg').innerHTML=`<div class="dh"><h2>${t('cert')} ${E(b.so)} – ${dmy(b.ngay)}</h2><button class="btn" data-x>${t('close')}</button></div><div class="db"><dl>${d('giver',E(nm(b.g))+(b.bpGiao?' – '+E(b.bpGiao):''))}${d('recv',E(nm(b.n))+(b.bpNhan?' – '+E(b.bpNhan):''))}${d('dest',E(nm(b.noi)))}${d('store',E(nm(b.kho)))}${d('ship',E([b.vc,b.xe].filter(Boolean).join(' – ')))}${d('dc',E(b.dc))}${b.t?d('saved',gio(b.t)):''}${b.trung&&b.trung.length?d('dups',E(b.trung.map(x=>x.so).join(', '))):''}${b.nghi?d('near',E(b.nghi)):''}</dl>${bang(['>#',t('ma'),t('item'),'>'+t('qty'),t('unit'),'Serial',t('note')],b.hang.map((h,i)=>`<tr><td class="n">${i+1}</td><td>${ma(h)}</td><td class="w">${E(h.day)}</td><td class="n">${h.sl==null?E(h.slg)||`<span class="tag">${t('miss')}</span>`:`<span class="q">${so(h.sl)}</span>`}</td><td>${E(h.dv)}</td><td class="w">${E(h.sr)}</td><td>${E(h.gc)}</td></tr>`))}${ma2(b)}</div>`;$('dlg').open||$('dlg').showModal()}
+const ma2=b=>`<div class="act"><h3>${t('xs')}: ${xtag(b)}</h3>${b.xn?`<p class="sub">${E(b.xn[5])} · ${gio(b.xn[6])}${b.xn[3]?' · '+t('sysno')+': '+E(b.xn[3]):''}${b.xn[4]?' · '+E(b.xn[4]):''}</p>`:''}
+ ${kt2()&&!b.goc?`<form id="fx"><div class="seg" role="radiogroup">${['da','chua','sai'].map(x=>`<label><input type="radio" name="tt" value="${x}" required${b.xs===x?' checked':''}>${t('x_'+x)}</label>`).join('')}</div><div class="fr"><label>${t('sysno')}<input name="phieu" maxlength="120" value="${E(b.xn?b.xn[3]:'')}"></label><label>${t('note')}<input name="gc" maxlength="300" value="${E(b.xn?b.xn[4]:'')}"></label><button class="btn pri">${t('save')}</button></div></form>`:''}
+ ${ad()?`<p><button class="btn bad" data-xoa="${E(b.so)}">${t('del')}</button></p>`:''}<p class="err" id="dle" role="alert"></p></div>`;
+function hoiXoa(ds,trung){XOA=ds;$('dlg').innerHTML=`<div class="dh"><h2>${t('delb')}</h2><button class="btn" data-x>${t('cancel')}</button></div><div class="db"><p>${t('delq',ds.length)}</p>${trung?`<p class="sub">${t('delDs')}</p>`:''}<p class="cdl">${ds.map(b=>E(b.so)).join(', ')}</p><form id="fd"><div class="fr"><label>${t('why')}<input name="ly" required maxlength="300" value="${trung?E(t('t1')):''}"></label><button class="btn bad">${t('delb')}</button></div></form><p class="err" id="dle" role="alert"></p></div>`;$('dlg').open||$('dlg').showModal()}
+let XOA=[];
+async function goi(d){const r=await fetch(API,{method:'POST',body:JSON.stringify({ma:MA,ai:aiPortal(),...d})}),j=await r.json();if(!j.ok)throw Error(j.loi);return j}
+const aiPortal=()=>{try{const s=JSON.parse(localStorage.getItem('qlts_session')||sessionStorage.getItem('qlts_session')||'null');return s&&s.user&&(s.user.name||s.user.username)||''}catch{return''}};
+const bao=e=>T[e.message]?t(e.message):t(loi(e));
+async function taiRac(){try{RAC=(await goi({viec:'thungRac'})).daXoa;if(S.tab==='rac')ve()}catch(e){$('v').innerHTML=`<div class="empty">${bao(e)}</div>`}}
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='fx'&&f.id!=='fd')return;e.preventDefault();const n=f.querySelector('button'),cu=n.textContent;n.disabled=true;n.textContent=t('saving');$('dle').textContent='';
+  try{if(f.id==='fx'){const b=ALL.find(x=>x.so===DANG);const j=await goi({viec:'xacNhan',so:b.so,luc:b.luc,tt:f.tt.value,phieu:f.phieu.value,gc:f.gc.value});XN=XN.filter(r=>r[0]!==b.so).concat([j.dong]);ganXN();ve();$('dlg').close()}
+   else{await goi({viec:'xoa',ds:XOA.map(b=>({so:b.so,luc:b.luc})),lyDo:f.ly.value});RAC=null;await tai();$('dlg').close();ve()}}
+  catch(x){if($('dle'))$('dle').textContent=bao(x);n.disabled=false;n.textContent=cu}});
+function excel(){if(!window.XLSX){$('upd').textContent=t('e4');return}
+  const ds=loc(),W=XLSX.utils.book_new(),m=maTran(ds),k=kiemTra(),add=(n,a,w)=>{const s=XLSX.utils.aoa_to_sheet(a);s['!cols']=w.map(x=>({wch:x}));if(a.length>1)s['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:a.length-1,c:a[0].length-1}})};let z=n.replace(/[\\\/?*\[\]:]/g,'-').slice(0,31);XLSX.utils.book_append_sheet(W,s,z)};
+  if(S.tab==='tim'){const{r,it}=timHang(ds),x=S.it?r.filter(y=>y.k===S.it):r;add(t('hist'),[[t('date'),t('ma'),t('item'),t('qty'),t('unit'),t('dest'),t('recv'),t('giver'),t('store'),t('no'),'DC','Serial',t('note')],...x.map(({b,h})=>[dmy(b.ngay),h.ma,tenH(h),h.sl??h.slg,h.dv,nm(b.noi),nm(b.n),nm(b.g),nm(b.kho),b.so,b.dc,h.sr.slice(0,32000),h.gc])],[11,10,60,10,8,16,24,24,24,8,26,30,30])}
+  else{add(t('n1'),[[t('giver'),t('div'),t('certs'),t('lines'),t('kinds'),t('toBr'),t('brs'),t('days'),t('last')],...tkNguoi(ds).map(x=>[nm(x.g),x.bp,x.n,x.dong,x.ma,x.ch,x.cn.join(', '),x.ngay,dmy(x.cuoi)])],[28,34,10,10,12,15,36,15,12]);
+  add(t('n2'),[[t('giver'),...m.n.map(nm),t('total')],...m.g.map(g=>[nm(g),...m.n.map(n=>m.c[g+'¦'+n]||0),ds.filter(b=>b.g===g).length])],[28,...m.n.map(()=>12),8]);
+  const o=S.ky,g=m.g;for(const[x,n]of[['d','day'],['w','week'],['m','month']]){S.ky=x;add(t(n),[[t('per'),t('certs'),t('lines'),t('toBr'),...g.map(nm)],...dsKy(ds).filter(r=>r[1].length).map(([a,b])=>[tenKy(a,x),b.length,sd(b),b.filter(c=>c.nhom==='cn').length,...g.map(y=>b.filter(c=>c.g===y).length)])],[24,10,10,13,...g.map(()=>18)])}S.ky=o;
+  for(const[x,h]of[['g','giver'],['n','dest']])add(t('hh')+' - '+t(h),[[t(h),t('ma'),t('item'),t('qty'),t('unit'),t('certs')],...gomHang(ds,x).map(r=>[nm(r.ai),r.ma,tenH(r),r.sl,r.dv,r.bb.size])],[26,10,70,11,9,11]);
+  add(t('bb'),[[t('no'),t('date'),t('giver'),t('recv'),t('dest'),t('group'),t('store'),t('xs'),t('sysno'),t('by'),'DC',t('ship'),t('ma'),t('item'),t('qty'),t('unit'),'Serial',t('note')],...ds.flatMap(b=>b.hang.map(h=>[b.so,dmy(b.ngay),nm(b.g),nm(b.n),nm(b.noi),nhm(b.nhom),nm(b.kho),t('x_'+b.xs),b.xn?b.xn[3]:'',b.xn?b.xn[5]:'',b.dc,b.vc,h.ma,tenH(h),h.sl??h.slg,h.dv,h.sr.slice(0,32000),h.gc]))],[7,11,24,24,14,14,24,20,18,20,26,20,9,60,9,8,30,30]);
+  add(t('t1'),[[t('kept'),t('date'),t('giver'),t('recv'),t('dest'),t('nsv'),t('rep')],...k.trung.map(b=>[b.so,dmy(b.ngay),nm(b.g),nm(b.n),nm(b.noi),b.trung.length+1,b.trung.map(x=>x.so).join(', ')])],[14,11,24,24,14,11,80])}
+  XLSX.writeFile(W,`Handover report ${S.f1} - ${S.f2}.xlsx`)}
+async function tai(){const r=await fetch(API,{method:'POST',body:JSON.stringify({ma:MA})}),j=await r.json();if(!j.ok)throw Error(j.loi);ALL=xuLy(j.bienBan);TEN=j.ten;LUC=j.luc;VT=j.vaiTro||'xem';XN=j.xacNhan||[];ganXN();if(S.tab==='rac'&&!ad())S.tab='tim'}
+const loi=e=>e.message==='MA_SAI'?'e1':'e2';
+const nut=on=>document.querySelectorAll('.ap').forEach(b=>b.hidden=!on);
+function raLogin(m){clearInterval(timer);LOI_=m||'';$('app').hidden=true;nut(false);$('login').hidden=false;veTinh()}
+async function vao(){$('lgb').disabled=true;$('lgb').textContent=t('loading');
+  try{await tai();ST.set('bcbb_ma',MA);ST.set('bcbb_u',uPortal());datKy(S.pre);$('login').hidden=true;$('app').hidden=false;nut(true);LOI_='';ve();clearInterval(timer);timer=setInterval(()=>moi(true),3e5)}
+  catch(e){if(e.message==='MA_SAI')ST.set('bcbb_ma',null);raLogin(loi(e))}$('lgb').disabled=false;$('lgb').textContent=t('open')}
+async function moi(ngam){if(ngam&&(document.hidden||$('dlg').open))return;const b=$('rf');b.disabled=true;b.textContent=t('loading');
+  try{await tai();if(S.pre==='a')datKy('a');ve()}catch(e){if(e.message==='MA_SAI'){ST.set('bcbb_ma',null);raLogin('e1')}else $('upd').textContent=t('e2')+' '+t('e3')}b.disabled=false;b.textContent=t('refresh')}
 $('login').onsubmit=e=>{e.preventDefault();MA=$('ma').value.trim();$('ma').value='';vao()};
-$('rf').onclick=()=>moi();$('lo').onclick=()=>{kho.set('');MA='';ALL=[];$('v').innerHTML='';raLogin()};$('pr').onclick=()=>print();$('xl').onclick=excel;
+$('rf').onclick=()=>moi();$('lo').onclick=()=>{ST.set('bcbb_ma',null);MA='';ALL=[];XN=[];RAC=null;VT='xem';$('v').innerHTML='';raLogin()};$('pr').onclick=()=>print();$('xl').onclick=excel;
+$('lang').onclick=e=>{const l=e.target.dataset.l;if(!l)return;L=l;ST.set('qlts_lang',l);ve()};
 for(const[i,k]of[['f1','f1'],['f2','f2'],['fg','g'],['fn','n'],['fk','k']])$(i).onchange=e=>{S[k]=e.target.value;if(i[1]<'3')S.pre='';ve()};
 $('gop').onchange=e=>{S.gop=e.target.checked;ve()};
-document.addEventListener('click',e=>{const c=e.target.closest('button,[data-d]');if(!c)return;const d=c.dataset;
-  if('x'in d)return $('dlg').close();if(d.d)return moBB(d.d);
-  if(d.p){datKy(d.p)}else if(d.t){S.tab=d.t;S.q=''}else if(d.go)S.tab=d.go;else if(d.ky)S.ky=d.ky;else if(d.hk)S.hk=d.hk;
-  else if(d.g)S.g=S.g===d.g?'':d.g;else if(d.n)S.n=S.n===d.n?'':d.n;
-  else if(d.hg){S.g=d.hg;S.hk='g';S.tab='hh'}else if(d.hn){S.n=d.hn;S.hk='n';S.tab='hh'}
-  else if(d.k){S.f1=d.k;S.f2=cong(kyTiep(d.k,S.ky),-1);S.pre='';S.tab='bb'}else return;ve()});
+let qt;$('q').oninput=e=>{S.q=e.target.value;S.it='';$('clr').hidden=!S.q;clearTimeout(qt);qt=setTimeout(ve,180)};$('clr').onclick=()=>{S.q=S.it='';ve();$('q').focus()};
+document.addEventListener('click',e=>{const c=e.target.closest('button,[data-d]');if(!c||c.closest('#lang'))return;const d=c.dataset;
+  if('x'in d)return $('dlg').close();if(d.xoa)return hoiXoa([ALL.find(x=>x.so===d.xoa)]);if('xoatrung'in d)return hoiXoa(kiemTra().trung.flatMap(b=>b.trung),true);
+  if(d.res){const r=RAC[+d.res];c.disabled=true;goi({viec:'khoiPhuc',ds:[{so:r.so,luc:r.lucBB}]}).then(async()=>{RAC=null;await tai();ve()}).catch(x=>{c.disabled=false;c.textContent=bao(x)});return}
+  if(d.xs){S.xs=d.xs;return ve()}if(d.d)return moBB(d.d);
+  if(d.p)datKy(d.p);else if(d.t){if(d.t!==S.tab){if(COQ.includes(d.t)&&(d.t==='bb')!==(S.tab==='bb'))S.q='';S.tab=d.t;if(d.t==='rac')RAC=null}}else if(d.ky)S.ky=d.ky;else if(d.hk)S.hk=d.hk;else if('it'in d)S.it=S.it===d.it?'':d.it;
+  else if(d.xem){S.q=d.xem;S.it='';S.tab='tim';scrollTo(0,0)}
+  else if(d.g)S.g=S.g===d.g?'':d.g;else if(d.n)S.n=S.n===d.n?'':d.n;else if(d.hg){S.g=d.hg;S.hk='g';S.q='';S.tab='hh'}else if(d.hn){S.n=d.hn;S.hk='n';S.q='';S.tab='hh'}
+  else if(d.k){S.f1=d.k;S.f2=cong(kyTiep(d.k,S.ky),-1);S.pre='';S.q='';S.tab='bb'}else return;ve()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.d)moBB(e.target.dataset.d)});
-let qt;document.addEventListener('input',e=>{if(e.target.id!=='q')return;S.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{ve();const q=$('q');if(q){q.focus();q.setSelectionRange(S.q.length,S.q.length)}},250)});
-document.addEventListener('pointermove',e=>{const t=e.target.dataset&&e.target.dataset.tip,p=$('tip');if(!t){p.style.display='none';return}p.textContent=t;p.style.display='block';p.style.left=Math.min(e.clientX+12,innerWidth-270)+'px';p.style.top=e.clientY-44+'px'});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('app').hidden&&document.activeElement!==$('q'))ve()},200)});
-MA?vao():raLogin();
+document.addEventListener('pointermove',e=>{const x=e.target.dataset&&e.target.dataset.tip,p=$('tip');if(!x){p.style.display='none';return}p.textContent=x;p.style.display='block';p.style.left=Math.min(e.clientX+12,innerWidth-270)+'px';p.style.top=e.clientY-44+'px'});
+let rz,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rz);rz=setTimeout(ve,200)});
+veTinh();MA?vao():raLogin();
 }
-</script></body></html>
+</script>
+<!-- Đăng nhập một lần qua trang chủ AssetHome + nút quay về + nhật ký truy cập -->
+<script src="/assethome/sso.js" data-app="bienban"></script>
+</body></html>
