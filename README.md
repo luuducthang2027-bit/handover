@@ -10,6 +10,9 @@ Trang quản lý biên bản xuất kho, giao diện EN / VI / HT, mở từ tra
 2. Nhân viên xuất đối chiếu biên bản của mình và xác nhận.
 3. Kế toán kiểm tra lại, duyệt hoặc trả lại kèm lý do.
 
+## Tab Trùng lặp
+Gom các biên bản bị lưu nhiều lần: bản lưu cuối là bản được tính, các bản còn lại là bản thừa. Mở thẳng bằng `#trung` (mục "Biên bản bàn giao trùng lặp" trên AssetHome). Admin xóa được từng nhóm hoặc tất cả; bản đã xóa nằm ở `BienBan_DaXoa` và khôi phục được.
+
 ## Đăng nhập và tài khoản
 Mỗi người đăng nhập bằng tên và mật khẩu riêng. Admin tạo, sửa, khóa, xóa tài khoản trong tab **Tài khoản** của app. Mỗi người tự đổi được mật khẩu của mình. Vào từ AssetHome thì đăng nhập tự động nếu tài khoản đã được liên kết ở trang chủ.
 
